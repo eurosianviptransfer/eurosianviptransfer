@@ -74,7 +74,14 @@ export default function UsersPage() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl backdrop-blur-md">
-        <div className="overflow-x-auto">
+        <div className="space-y-3 p-3 md:hidden">
+          {users.map((u) => (
+            <article key={u.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+              <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="truncate text-sm font-bold text-white">{u.name}</div><div className="mt-1 break-all text-xs text-slate-400">{u.email}</div></div><span className="shrink-0 text-[10px] font-bold text-emerald-400">{u.status}</span></div>
+            </article>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm text-slate-300">
             <thead className="border-b border-slate-800 bg-slate-950 text-xs font-semibold uppercase tracking-wider text-slate-400">
               <tr>

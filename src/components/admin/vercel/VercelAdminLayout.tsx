@@ -82,7 +82,7 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
   }
 
   return (
-    <div className="min-h-screen bg-[#070b15] text-amber-400 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 flex relative">
+    <div className="admin-shell relative flex min-h-screen min-w-0 bg-[#070b15] font-sans text-amber-400 antialiased selection:bg-amber-500 selection:text-slate-950">
       {/* VERTICAL LEFT SIDEBAR */}
       <VercelSidebar
         onOpenCommandK={() => setCommandKOpen(true)}

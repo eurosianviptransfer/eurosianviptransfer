@@ -52,7 +52,7 @@ export default function FiyatlandirmaPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <MapPin className="h-7 w-7 text-amber-400" />
@@ -89,7 +89,7 @@ export default function FiyatlandirmaPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
               <div className="rounded-xl bg-slate-950 px-3.5 py-2 border border-slate-800 text-center">
                 <span className="block text-[10px] text-slate-400 uppercase font-bold">Vito VIP</span>
                 <span className="text-sm font-black text-amber-400">€{r.vitoPriceEur}</span>
@@ -105,7 +105,7 @@ export default function FiyatlandirmaPage() {
                 <span className="text-sm font-black text-amber-400">€{r.maybachPriceEur}</span>
               </div>
 
-              <div className="flex items-center gap-2 border-l border-slate-800 pl-4">
+              <div className="flex w-full flex-wrap items-center gap-2 border-t border-slate-800 pt-3 md:w-auto md:border-l md:border-t-0 md:pl-4 md:pt-0">
                 <button disabled className="inline-flex cursor-not-allowed items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 border border-slate-700/60">
                   <Edit className="h-3.5 w-3.5" />
                   <span>Düzenleme yakında</span>

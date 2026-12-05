@@ -80,10 +80,10 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
       {/* Backdrop */}
       <div className="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
-      <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
-        <div className="w-screen max-w-lg border-l border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 shadow-2xl flex flex-col">
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-full sm:w-auto sm:pl-10">
+        <div className="w-full max-w-full border-l border-zinc-200 bg-white text-zinc-900 shadow-2xl flex flex-col sm:w-[32rem] sm:max-w-[32rem] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
           {/* Drawer Header */}
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-5 py-4 bg-zinc-50 dark:bg-zinc-900/50">
+          <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-3 py-3 sm:px-5 sm:py-4 dark:border-zinc-800 dark:bg-zinc-900/50">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
                 <FileText className="h-4 w-4 text-blue-600 dark:text-amber-400" />
@@ -99,15 +99,17 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
               </div>
             </div>
             <button
+              type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+              aria-label="Editörü kapat"
+              className="shrink-0 rounded-lg p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Drawer Form Body */}
-          <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+          <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto p-3 space-y-4 text-xs sm:p-5">
             {successMsg && (
               <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -147,7 +149,7 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
             </div>
 
             {/* Grid options: Lang & Category & Status */}
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2.5">
               <div className="space-y-1">
                 <label className="text-[10px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   Dil
@@ -211,7 +213,7 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
           </form>
 
           {/* Drawer Footer */}
-          <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-5 py-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-zinc-200 bg-zinc-50 px-3 py-3 sm:px-5 dark:border-zinc-800 dark:bg-zinc-900/60">
             <button
               type="button"
               onClick={onClose}

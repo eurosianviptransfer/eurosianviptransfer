@@ -99,7 +99,6 @@
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
 }
 
 body {
@@ -1201,6 +1200,29 @@ html[dir="rtl"] .ev-route-line, html[dir="rtl"] .ev-booking-fields { direction: 
 }
 
 /* ---------- Admin responsive hardening ---------- */
+.admin-shell,
+.admin-shell main,
+.admin-shell table,
+.admin-shell form {
+  min-width: 0;
+}
+
+.admin-shell main,
+.admin-shell [role="dialog"] {
+  overflow-x: hidden;
+}
+
+@media (max-width: 680px) {
+  .fleet-credential-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .fleet-credential-actions .ev-btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 1023px) {
   .admin-hero {
     padding: 1rem;
@@ -1247,7 +1269,8 @@ html[dir="rtl"] .ev-route-line, html[dir="rtl"] .ev-booking-fields { direction: 
   }
 
   .container-fluid,
-  .row {
+  .row,
+  .admin-shell .card {
     min-width: 0;
   }
 }

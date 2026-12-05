@@ -133,7 +133,7 @@ function RezervasyonlarContent() {
   return (
     <div className="space-y-6 pb-12">
       {toastMessage && (
-        <div role="status" aria-live="polite" className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-2xl bg-emerald-500/90 text-slate-950 px-5 py-3 font-bold text-xs shadow-2xl backdrop-blur-md animate-bounce">
+        <div role="status" aria-live="polite" className="fixed left-2 right-2 top-2 z-50 flex items-center gap-3 rounded-2xl bg-emerald-500/90 px-3 py-3 text-xs font-bold text-slate-950 shadow-2xl backdrop-blur-md sm:left-auto sm:right-6 sm:top-6 sm:max-w-sm sm:px-5">
           <CheckCircle2 className="h-5 w-5" />
           <span>{toastMessage}</span>
         </div>
@@ -154,10 +154,10 @@ function RezervasyonlarContent() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <button
               onClick={() => showNotification("Rezervasyon listesi Excel (CSV) formatında indirildi.")}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200 transition-all hover:bg-slate-800 hover:text-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200 transition-all hover:bg-slate-800 hover:text-white sm:w-auto"
             >
               <Download className="h-4 w-4 text-amber-400" />
               <span>Excel’e Aktar</span>
@@ -167,7 +167,7 @@ function RezervasyonlarContent() {
               disabled
               title="Yeni rezervasyon için misafir rezervasyon akışını kullanın"
               onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-105"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-105 sm:w-auto"
             >
               <Plus className="h-4 w-4 stroke-[3]" />
               <span>Manuel Rezervasyon Ekle</span>
@@ -230,7 +230,28 @@ function RezervasyonlarContent() {
 
       {/* DATA TABLE */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl backdrop-blur-md overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="space-y-3 p-3 md:hidden">
+          {filteredBookings.map((booking) => (
+            <article key={booking.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs font-black text-amber-400">{booking.pnrCode}</div>
+                  <div className="mt-1 truncate text-sm font-bold text-white">{booking.customerName}</div>
+                </div>
+                <button onClick={() => setEditingBooking(booking)} aria-label={`${booking.pnrCode} rezervasyonunu düzenle`} className="shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-amber-400">
+                  <Edit className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="mt-3 grid gap-2 text-xs text-slate-300">
+                <div className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-amber-400" /><span className="break-words">{booking.pickupLocation} → {booking.dropoffLocation}</span></div>
+                <div>{booking.date} · {booking.time}</div>
+                <div>{booking.vehicleType} · {booking.passengers} yolcu</div>
+                <div className="font-bold text-amber-400">{booking.amount}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full text-left text-sm text-slate-200">
             <thead className="bg-slate-950 text-xs font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800">
               <tr>
@@ -363,7 +384,7 @@ function RezervasyonlarContent() {
       {/* DÜZENLEME & DETAY MODALI */}
       {editingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-2xl rounded-3xl border border-slate-800 bg-slate-900 p-6 md:p-8 shadow-2xl text-slate-100 space-y-6 relative overflow-hidden">
+          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6 md:p-8">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
@@ -539,7 +560,7 @@ function RezervasyonlarContent() {
       {/* SİLME ONAY MODALI */}
       {deletingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-md rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl text-slate-100 space-y-5 text-center">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-center text-slate-100 shadow-2xl sm:p-6">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
               <AlertTriangle className="h-7 w-7" />
             </div>
@@ -573,7 +594,7 @@ function RezervasyonlarContent() {
       {/* MANUEL EKLEME MODALI */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-xl rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl text-slate-100 space-y-6">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <h3 className="text-lg font-black text-white flex items-center gap-2">
                 <Plus className="h-5 w-5 text-amber-400" />

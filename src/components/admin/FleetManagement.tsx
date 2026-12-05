@@ -108,7 +108,7 @@ export function FleetManagement({ vehicles, drivers, greeters }: { vehicles: Veh
             Aşağıdaki yeni geçici şifreyi personel ile paylaşın. Güvenlik nedeniyle tekrar gösterilmeyecektir.
           </p>
 
-          <div style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)", padding: 12, borderRadius: 8, textAlign: "left", marginBottom: 15, display: "inline-block", minWidth: 280 }}>
+          <div style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.1)", padding: 12, borderRadius: 8, textAlign: "left", marginBottom: 15, display: "block", width: "100%", maxWidth: 280, marginInline: "auto", minWidth: 0, overflowWrap: "anywhere" }}>
             <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>Ad Soyad: <strong style={{ color: "#fff" }}>{resetCredentials.name}</strong></div>
             <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 4 }}>Telefon: <strong style={{ color: "#fff" }}>{resetCredentials.phone}</strong></div>
             <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 }}>Yeni Şifre:</div>
@@ -272,7 +272,7 @@ function CreatePanel({ tab, drivers, onCreated }: { tab: "vehicles" | "drivers" 
                 </div>
               </div>
 
-              <div className="ev-actions" style={{ display: "flex", gap: 8 }}>
+              <div className="ev-actions fleet-credential-actions" style={{ display: "flex", gap: 8 }}>
                 <button className="ev-btn" style={{ flex: 1, background: "#334155", color: "#fff" }} onClick={copyToClipboard}>
                   📋 Bilgileri Kopyala
                 </button>

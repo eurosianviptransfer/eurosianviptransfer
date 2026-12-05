@@ -403,11 +403,11 @@ export default function PersonelPage() {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-3 border-b border-slate-800">
+      <div className="grid grid-cols-1 gap-1 border-b border-slate-800 sm:grid-cols-2 sm:gap-3">
         <button
           type="button"
           onClick={() => setActiveTab("staff")}
-          className={`flex items-center gap-2 py-3 px-4 font-bold text-sm border-b-2 transition-all cursor-pointer ${
+          className={`flex min-w-0 items-center justify-center gap-2 border-b-2 px-2 py-3 text-sm font-bold transition-all cursor-pointer sm:px-4 ${
             activeTab === "staff"
               ? "border-amber-400 text-amber-400 bg-amber-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900"
@@ -420,7 +420,7 @@ export default function PersonelPage() {
         <button
           type="button"
           onClick={() => setActiveTab("applications")}
-          className={`flex items-center gap-2 py-3 px-4 font-bold text-sm border-b-2 transition-all relative cursor-pointer ${
+          className={`relative flex min-w-0 items-center justify-center gap-2 border-b-2 px-2 py-3 text-sm font-bold transition-all cursor-pointer sm:px-4 ${
             activeTab === "applications"
               ? "border-amber-400 text-amber-400 bg-amber-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900"
@@ -505,7 +505,17 @@ export default function PersonelPage() {
               Arama ve filtre kriterlerinize uygun personel bulunamadı.
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              <div className="space-y-3 p-3 md:hidden">
+                {filteredStaff.map((staffUser) => (
+                  <article key={staffUser.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                    <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="truncate text-sm font-bold text-white">{staffUser.name}</div><div className="mt-1 text-xs text-slate-400">{staffUser.role === "DRIVER" ? "VIP Sürücü" : "Karşılamacı"}</div></div><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${staffUser.active ? "bg-emerald-500/10 text-emerald-400" : "bg-rose-500/10 text-rose-400"}`}>{staffUser.active ? "Aktif" : "Pasif"}</span></div>
+                    <div className="mt-3 grid gap-2 text-xs text-slate-300"><div>{staffUser.phone}</div>{staffUser.email && <div className="break-all">{staffUser.email}</div>}<div>{staffUser.vehicle ? `${staffUser.vehicle.plate} · ${staffUser.vehicle.model}` : "Araç Atanmadı"}</div></div>
+                    <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => { setEditUserModal(staffUser); setEditFormData({ name: staffUser.name, phone: staffUser.phone, email: staffUser.email || "", supplierName: staffUser.supplierName || "" }); }} className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200">Düzenle</button><button onClick={() => handleResetPassword(staffUser)} className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-400">Şifre Yenile</button>{staffUser.active ? <button onClick={() => { setDeactivateModal(staffUser); setDeactivationReasonInput(staffUser.deactivationReason || ""); }} className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-400">Pasife Al</button> : <button onClick={() => handleToggleActive(staffUser, true)} className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-400">Aktifleştir</button>}</div>
+                  </article>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm text-slate-300">
                 <thead className="bg-slate-950 text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800">
                   <tr>
@@ -652,7 +662,8 @@ export default function PersonelPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -670,7 +681,17 @@ export default function PersonelPage() {
               Arama ve filtre kriterlerinize uygun başvuru bulunamadı.
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+              <div className="space-y-3 p-3 md:hidden">
+                {filteredApps.map((application) => (
+                  <article key={application.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                    <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="truncate text-sm font-bold text-white">{application.fullName}</div><div className="mt-1 text-xs text-slate-400">{application.appType === "DRIVER" ? "VIP Sürücü" : "Karşılamacı"}</div></div><span className="shrink-0 text-xs font-bold text-amber-400">{application.status}</span></div>
+                    <div className="mt-3 grid gap-2 text-xs text-slate-300"><div>{application.phone}</div>{application.email && <div className="break-all">{application.email}</div>}{application.appType === "DRIVER" ? <div>{application.vehiclePlate} · {application.vehicleModel}</div> : <div>{application.experienceYears} yıl deneyim</div>}</div>
+                    {application.status === "PENDING" && <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => handleApproveApplication(application)} className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-400">Onayla</button><button onClick={() => { setRejectAppModal(application); setRejectionReasonInput(""); }} className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-400">Reddet</button></div>}
+                  </article>
+                ))}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm text-slate-300">
                 <thead className="bg-slate-950 text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800">
                   <tr>
@@ -778,7 +799,8 @@ export default function PersonelPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -786,7 +808,7 @@ export default function PersonelPage() {
       {/* MODAL 1: EDIT STAFF USER INFO */}
       {editUserModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-5 animate-fadeIn">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Edit3 className="h-5 w-5 text-amber-400" /> Personel Bilgilerini Düzenle
@@ -863,7 +885,7 @@ export default function PersonelPage() {
       {/* MODAL 2: DEACTIVATE STAFF (PASİFE ALMA GEREKÇESİ) */}
       {deactivateModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-rose-900/50 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-5 animate-fadeIn">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-rose-900/50 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-rose-400 flex items-center gap-2">
                 <Power className="h-5 w-5 text-rose-400" /> Personel Hesabını Pasife Al
@@ -916,7 +938,7 @@ export default function PersonelPage() {
       {/* MODAL 3: REJECT APPLICATION REASON */}
       {rejectAppModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-5 animate-fadeIn">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-rose-400 flex items-center gap-2">
                 <XCircle className="h-5 w-5" /> Başvuruyu Reddet
@@ -967,7 +989,7 @@ export default function PersonelPage() {
       {/* MODAL 4: TEMP PASSWORD & WHATSAPP NOTIFICATION */}
       {tempPasswordModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-5 animate-fadeIn">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-amber-500/30 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-amber-400 flex items-center gap-2">
                 <KeyRound className="h-5 w-5" /> Geçici Giriş Şifresi Üretildi
@@ -982,7 +1004,7 @@ export default function PersonelPage() {
                 Lütfen bu şifreyi personele iletiniz. Güvenlik nedeniyle şifre tekrar görüntülenemeyebilir.
               </div>
 
-              <div className="grid grid-cols-2 gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
+              <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-800 bg-slate-950 p-3 sm:grid-cols-2 sm:p-4">
                 <div>
                   <div className="text-[11px] text-slate-500 font-semibold">Giriş Telefonu:</div>
                   <div className="font-mono text-sm text-white font-bold">{tempPasswordModal.phone}</div>
