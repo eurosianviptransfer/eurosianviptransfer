@@ -1200,6 +1200,58 @@ html[dir="rtl"] .ev-route-line, html[dir="rtl"] .ev-booking-fields { direction: 
   .ev-summary > * { min-width: 0; }
 }
 
+/* ---------- Admin responsive hardening ---------- */
+@media (max-width: 1023px) {
+  .admin-hero {
+    padding: 1rem;
+  }
+
+  .admin-title {
+    font-size: 1.25rem;
+  }
+
+  .admin-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .admin-hero .btn {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-hero {
+    border-radius: 1rem;
+  }
+
+  .admin-hero .d-flex.flex-wrap {
+    display: grid !important;
+    width: 100%;
+  }
+
+  .admin-hero .d-flex.flex-wrap .btn {
+    width: 100%;
+  }
+
+  .admin-stat-card,
+  .admin-panel {
+    border-radius: 1rem;
+  }
+
+  .admin-stat-value {
+    font-size: 1.45rem;
+  }
+
+  .admin-panel > .d-flex {
+    align-items: flex-start !important;
+  }
+
+  .container-fluid,
+  .row {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 420px) {
   .ev-page { padding-inline: 12px; }
   .ev-page--wide { padding-inline: 12px; }

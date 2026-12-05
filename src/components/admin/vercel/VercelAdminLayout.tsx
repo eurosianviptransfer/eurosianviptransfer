@@ -25,6 +25,13 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [isLoginPage, status, router]);
 
   useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
@@ -94,7 +101,7 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
         />
 
         {/* MAIN PAGE BODY */}
-        <main className="flex-1 p-3 sm:p-5 lg:p-6 overflow-y-auto">
+        <main className="min-w-0 flex-1 p-2 pb-6 sm:p-5 lg:p-6 overflow-y-auto">
           <div className="mx-auto max-w-7xl space-y-6">
             {children}
           </div>
