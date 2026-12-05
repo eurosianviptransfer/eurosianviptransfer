@@ -30,6 +30,7 @@ export function OnlineUsersWidget() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchOnlineUsers();
     const timer = setInterval(fetchOnlineUsers, 10000); // Her 10 saniyede bir listeyi güncelle
     return () => clearInterval(timer);

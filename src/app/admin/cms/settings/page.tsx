@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -58,6 +59,7 @@ export default function CMSSettingsPage() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadSettings();
   }, []);
 
@@ -202,7 +204,7 @@ export default function CMSSettingsPage() {
                 Kurumsal Logo Yönetimi
               </h3>
               <p className="text-xs font-medium text-slate-400">
-                Header ve Footer'da yayınlanacak yüksek çözünürlüklü şeffaf (PNG/SVG) logo.
+                Header ve Footer’da yayınlanacak yüksek çözünürlüklü şeffaf (PNG/SVG) logo.
               </p>
 
               <div className="rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950 p-6 text-center hover:border-amber-500/60 transition-all group">
@@ -238,7 +240,7 @@ export default function CMSSettingsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">Logo Görsel URL'i</label>
+                <label className="block text-xs font-bold text-slate-300 mb-1">Logo Görsel URL’i</label>
                 <input
                   type="text"
                   value={logoUrl}

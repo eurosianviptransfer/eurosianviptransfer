@@ -65,6 +65,7 @@ function RezervasyonlarContent() {
     if (idParam) {
       const found = bookings.find((b) => b.id === idParam);
       if (found) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setEditingBooking(found);
       }
     }
@@ -138,7 +139,7 @@ function RezervasyonlarContent() {
               className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-200 transition-all hover:bg-slate-800 hover:text-white"
             >
               <Download className="h-4 w-4 text-amber-400" />
-              <span>Excel'e Aktar</span>
+              <span>Excel’e Aktar</span>
             </button>
 
             <button

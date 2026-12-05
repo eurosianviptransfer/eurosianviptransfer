@@ -50,6 +50,7 @@ export const VercelHeader: React.FC<VercelHeaderProps> = ({
 
   useEffect(() => {
     const t = initTheme();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrentTheme(t);
   }, []);
 

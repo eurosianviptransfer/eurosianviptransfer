@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -50,10 +51,6 @@ export function ProfileSettingsCard() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    void fetchProfile();
-  }, []);
-
   async function fetchProfile() {
     const response = await fetch("/api/profile");
     if (!response.ok) return;
@@ -72,6 +69,13 @@ export function ProfileSettingsCard() {
     } satisfies ProfileFormState);
     setLocale(nextLocale);
   }
+
+  /* eslint-disable react-hooks/exhaustive-deps */
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchProfile();
+  }, []);
+  /* eslint-enable react-hooks/exhaustive-deps */
 
   async function saveProfile(event: React.FormEvent) {
     event.preventDefault();

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function NewContentPage() {
   return (
     <div>
@@ -26,7 +28,7 @@ export default function NewContentPage() {
             </div>
             <div className="d-flex gap-2">
               <button className="btn btn-primary">Create</button>
-              <a className="btn btn-outline-secondary" href="/admin-revamp/content">Cancel</a>
+              <Link className="btn btn-outline-secondary" href="/admin-revamp/content">Cancel</Link>
             </div>
           </form>
         </div>

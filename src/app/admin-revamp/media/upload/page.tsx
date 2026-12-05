@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
 
 export default function MediaUploadPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -32,7 +33,7 @@ export default function MediaUploadPage() {
             </div>
             <div className="d-flex gap-2">
               <button className="btn btn-primary" type="submit">Upload</button>
-              <a className="btn btn-outline-secondary" href="/admin-revamp/media">Back</a>
+              <Link className="btn btn-outline-secondary" href="/admin-revamp/media">Back</Link>
             </div>
           </form>
           {status && <div className="mt-3"><div className="alert alert-info">{status}</div></div>}
