@@ -45,6 +45,7 @@ export default function RezervasyonPage() {
   const [paymentMethod, setPaymentMethod] = useState<"PAY_IN_VEHICLE" | "PAY_NOW_CARD">("PAY_IN_VEHICLE");
   const [loadingQuote, setLoadingQuote] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
   const idempotencyKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -122,17 +123,18 @@ export default function RezervasyonPage() {
       if (!res.ok) throw new Error(json.error);
       setQuote(json);
     } catch (e) {
-      alert((e as Error).message);
+      setFormError((e as Error).message);
     } finally {
       setLoadingQuote(false);
     }
   }
 
   async function submit() {
-    if (!name || !phone || !scheduledAt) return alert(copy.required);
-    if (googleMapsEnabled && !place) return alert(copy.destinationRequired);
-    if (!googleMapsEnabled && !selectedRegionName) return alert(copy.regionRequired);
-    if (!destinationText.trim()) return alert(copy.addressRequired);
+    setFormError("");
+    if (!name || !phone || !scheduledAt) return setFormError(copy.required);
+    if (googleMapsEnabled && !place) return setFormError(copy.destinationRequired);
+    if (!googleMapsEnabled && !selectedRegionName) return setFormError(copy.regionRequired);
+    if (!destinationText.trim()) return setFormError(copy.addressRequired);
     setSubmitting(true);
     try {
       idempotencyKeyRef.current ??= crypto.randomUUID();
@@ -185,7 +187,7 @@ export default function RezervasyonPage() {
       }
       router.push(`/takip/${json.booking.code}`);
     } catch (e) {
-      alert((e as Error).message);
+      setFormError((e as Error).message);
     } finally {
       setSubmitting(false);
     }
@@ -195,6 +197,7 @@ export default function RezervasyonPage() {
     <main className="ev-page">
       <div className="ev-eyebrow">{t.eyebrow}</div>
       <h1 className="ev-h1" style={{ marginBottom: 16 }}>{copy.title}</h1>
+      {formError && <div role="alert" className="ev-card" style={{ marginBottom: 16, borderColor: "var(--rose)", color: "var(--rose)" }}>{formError}</div>}
 
       <div className="ev-card" style={{ padding: 18, marginBottom: 16, display: "grid", gap: 14 }}>
         <div className="ev-field-grid">
@@ -276,20 +279,21 @@ export default function RezervasyonPage() {
 
       <div className="ev-card" style={{ padding: 18, display: "grid", gap: 12 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <input className="ev-input" placeholder={copy.name} value={name} onChange={(e) => setName(e.target.value)} />
-          <input className="ev-input" placeholder={copy.phone} value={phone} onChange={(e) => setPhone(e.target.value)} />
-          <input className="ev-input" placeholder={copy.email} value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input
+          <label className="ev-field"><span className="ev-label">{copy.name}</span><input id="guest-name" className="ev-input" value={name} onChange={(e) => setName(e.target.value)} required /></label>
+          <label className="ev-field"><span className="ev-label">{copy.phone}</span><input id="guest-phone" className="ev-input" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required /></label>
+          <label className="ev-field"><span className="ev-label">{copy.email}</span><input id="guest-email" className="ev-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <label className="ev-field"><span className="ev-label">{copy.passengers}</span><input
+            id="passenger-count"
             className="ev-input"
             type="number"
             min={1}
-            placeholder={copy.passengers}
             value={passengers}
             onChange={(e) => setPassengers(Number.isFinite(e.currentTarget.valueAsNumber) ? e.currentTarget.valueAsNumber : 1)}
-          />
-          <input className="ev-input" type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)} />
-          <input className="ev-input" placeholder={copy.flight} value={flightNumber} onChange={(e) => setFlightNumber(e.target.value)} />
-          <select
+          /></label>
+          <label className="ev-field"><span className="ev-label">Tarih ve saat</span><input id="scheduled-at" className="ev-input" type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)} required /></label>
+          <label className="ev-field"><span className="ev-label">{copy.flight}</span><input id="flight-number" className="ev-input" value={flightNumber} onChange={(e) => setFlightNumber(e.target.value)} /></label>
+          <label className="ev-field"><span className="ev-label">Araç tipi</span><select
+            id="vehicle-size"
             className="ev-select"
             value={vehicleSize}
             onChange={(e) => {
@@ -300,7 +304,7 @@ export default function RezervasyonPage() {
           >
             <option value="SMALL">{copy.vehicleSmall}</option>
             <option value="LARGE">{copy.vehicleLarge}</option>
-          </select>
+          </select></label>
         </div>
 
         <label className="ev-card" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 2, cursor: "pointer", padding: 12 }}>
@@ -317,12 +321,16 @@ export default function RezervasyonPage() {
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           <button
+            type="button"
+            aria-pressed={paymentMethod === "PAY_IN_VEHICLE"}
             className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_IN_VEHICLE" ? "ev-btn--ghost-active" : ""}`}
             onClick={() => setPaymentMethod("PAY_IN_VEHICLE")}
           >
             {copy.payVehicle}
           </button>
           <button
+            type="button"
+            aria-pressed={paymentMethod === "PAY_NOW_CARD"}
             className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_NOW_CARD" ? "ev-btn--ghost-active" : ""}`}
             onClick={() => setPaymentMethod("PAY_NOW_CARD")}
           >
@@ -342,7 +350,7 @@ export default function RezervasyonPage() {
             )}
             {displayedQuote?.isEstimate && <div style={{ fontSize: 11, color: "var(--text-muted)" }}>{displayedQuote.note}</div>}
           </div>
-          <button className="ev-btn" onClick={submit} disabled={submitting}>
+          <button type="button" className="ev-btn" onClick={submit} disabled={submitting}>
             {submitting ? "…" : copy.confirm}
           </button>
         </div>

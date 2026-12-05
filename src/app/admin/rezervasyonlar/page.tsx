@@ -76,22 +76,43 @@ function RezervasyonlarContent() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const handleSaveEdit = (e: React.FormEvent) => {
+  const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingBooking) return;
 
-    setBookings((prev) =>
-      prev.map((b) => (b.id === editingBooking.id ? editingBooking : b))
-    );
-    showNotification(`${editingBooking.pnrCode} numaralı rezervasyon başarıyla güncellendi!`);
-    setEditingBooking(null);
+    try {
+      const response = await fetch(`/api/admin/bookings/${editingBooking.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          guestName: editingBooking.customerName,
+          guestPhone: editingBooking.customerPhone,
+          guestEmail: editingBooking.customerEmail,
+          destinationText: editingBooking.dropoffLocation,
+          passengers: editingBooking.passengers,
+          luggage: editingBooking.luggage,
+        }),
+      });
+      if (!response.ok) throw new Error("Rezervasyon güncellenemedi.");
+      setBookings((prev) => prev.map((b) => (b.id === editingBooking.id ? editingBooking : b)));
+      showNotification(`${editingBooking.pnrCode} numaralı rezervasyon başarıyla güncellendi!`);
+      setEditingBooking(null);
+    } catch (error) {
+      showNotification((error as Error).message);
+    }
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (!deletingBooking) return;
-    setBookings((prev) => prev.filter((b) => b.id !== deletingBooking.id));
-    showNotification(`${deletingBooking.pnrCode} numaralı rezervasyon silindi.`);
-    setDeletingBooking(null);
+    try {
+      const response = await fetch(`/api/admin/bookings/${deletingBooking.id}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Rezervasyon iptal edilemedi.");
+      setBookings((prev) => prev.map((b) => b.id === deletingBooking.id ? { ...b, status: "CANCELLED" } : b));
+      showNotification(`${deletingBooking.pnrCode} numaralı rezervasyon iptal edildi.`);
+      setDeletingBooking(null);
+    } catch (error) {
+      showNotification((error as Error).message);
+    }
   };
 
   const handleAddSubmit = async (e: React.FormEvent) => {
@@ -112,7 +133,7 @@ function RezervasyonlarContent() {
   return (
     <div className="space-y-6 pb-12">
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-2xl bg-emerald-500/90 text-slate-950 px-5 py-3 font-bold text-xs shadow-2xl backdrop-blur-md animate-bounce">
+        <div role="status" aria-live="polite" className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-2xl bg-emerald-500/90 text-slate-950 px-5 py-3 font-bold text-xs shadow-2xl backdrop-blur-md animate-bounce">
           <CheckCircle2 className="h-5 w-5" />
           <span>{toastMessage}</span>
         </div>
@@ -143,6 +164,8 @@ function RezervasyonlarContent() {
             </button>
 
             <button
+              disabled
+              title="Yeni rezervasyon için misafir rezervasyon akışını kullanın"
               onClick={() => setIsAddModalOpen(true)}
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/25 transition-all hover:scale-105"
             >

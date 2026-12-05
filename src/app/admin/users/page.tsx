@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Users, Plus, ShieldCheck, Mail, KeyRound, CheckCircle2 } from "lucide-react";
 
 interface AdminUser {
@@ -12,27 +12,27 @@ interface AdminUser {
   status: "ACTIVE" | "INACTIVE";
 }
 
-const mockUsers: AdminUser[] = [
-  {
-    id: "1",
-    name: "Şenol Kehya",
-    email: "senol@eurosiaviptransfer.com",
-    role: "SUPER_ADMIN",
-    createdAt: "01 Oca 2026",
-    status: "ACTIVE",
-  },
-  {
-    id: "2",
-    name: "Operasyon Yetkilisi",
-    email: "operasyon@eurosiaviptransfer.com",
-    role: "DISPATCHER",
-    createdAt: "15 Şub 2026",
-    status: "ACTIVE",
-  },
-];
-
 export default function UsersPage() {
-  const [users] = useState<AdminUser[]>(mockUsers);
+  const [users, setUsers] = useState<AdminUser[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/admin/users")
+      .then((response) => response.json())
+      .then((data) => {
+        const items = Array.isArray(data.users) ? data.users : [];
+        setUsers(items.map((item: any) => ({
+          id: item.id,
+          name: item.name,
+          email: item.email ?? "",
+          role: "SUPER_ADMIN" as const,
+          createdAt: new Date(item.createdAt).toLocaleDateString("tr-TR"),
+          status: item.active ? "ACTIVE" as const : "INACTIVE" as const,
+        })));
+      })
+      .catch(() => setUsers([]))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <div className="space-y-6 pb-12">
@@ -51,9 +51,9 @@ export default function UsersPage() {
             </p>
           </div>
 
-          <button className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105">
+          <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70">
             <Plus className="h-4 w-4 stroke-[3]" />
-            <span>Yeni Yönetici Davet Et</span>
+            <span>Davet akışı yakında</span>
           </button>
         </div>
 
@@ -86,6 +86,12 @@ export default function UsersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60 font-medium">
+              {loading && (
+                <tr><td colSpan={5} className="px-5 py-8 text-center text-slate-400">Yöneticiler yükleniyor…</td></tr>
+              )}
+              {!loading && users.length === 0 && (
+                <tr><td colSpan={5} className="px-5 py-8 text-center text-slate-400">Kayıtlı yönetici bulunamadı.</td></tr>
+              )}
               {users.map((u) => (
                 <tr key={u.id} className="transition-colors hover:bg-slate-800/40">
                   <td className="flex items-center gap-2 px-5 py-4 font-bold text-white">

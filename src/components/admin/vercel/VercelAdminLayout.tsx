@@ -24,6 +24,18 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, [isLoginPage, status, router]);
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        setCommandKOpen(false);
+        setCmsDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   const handleSaveCmsEntry = async (entry: CmsEntry) => {
     try {
       const res = await fetch("/api/admin/content", {

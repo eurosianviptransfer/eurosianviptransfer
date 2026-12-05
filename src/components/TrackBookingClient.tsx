@@ -21,22 +21,29 @@ export default function TrackBookingClient({ initialLocale, copy }: { initialLoc
         <div className="ev-eyebrow">Eurosian VIP Transfer</div>
         <h1 className="ev-h1">{copy.trackTitle}</h1>
         <p className="ev-muted">{copy.trackSubtitle}</p>
-        <label className="ev-label" htmlFor="tracking-code">{copy.trackCode}</label>
-        <input
-          id="tracking-code"
-          className="ev-input"
-          value={code}
-          onChange={(event) => setCode(event.target.value.toUpperCase())}
-          placeholder="EVT-1001"
-        />
-        <button
-          className="ev-btn"
-          style={{ marginTop: 14, width: "100%" }}
-          disabled={!code.trim()}
-          onClick={() => router.push(`/takip/${encodeURIComponent(code.trim())}`)}
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (code.trim()) router.push(`/takip/${encodeURIComponent(code.trim())}?lang=${encodeURIComponent(locale)}`);
+          }}
         >
-          {copy.trackButton} →
-        </button>
+          <label className="ev-label" htmlFor="tracking-code">{copy.trackCode}</label>
+          <input
+            id="tracking-code"
+            className="ev-input"
+            value={code}
+            onChange={(event) => setCode(event.target.value.toUpperCase())}
+            placeholder="EVT-1001"
+          />
+          <button
+            type="submit"
+            className="ev-btn"
+            style={{ marginTop: 14, width: "100%" }}
+            disabled={!code.trim()}
+          >
+            {copy.trackButton} →
+          </button>
+        </form>
       </div>
     </main>
   );

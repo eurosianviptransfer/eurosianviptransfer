@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MapPin, Plus, Edit, Trash2, ArrowRight, DollarSign } from "lucide-react";
 
 interface RoutePricing {
@@ -14,41 +14,41 @@ interface RoutePricing {
   durationMin: number;
 }
 
-const mockRoutes: RoutePricing[] = [
-  {
-    id: "1",
-    origin: "İstanbul Havalimanı (IST)",
-    destination: "Taksim / Beşiktaş / Şişli",
-    vitoPriceEur: 140,
-    sprinterPriceEur: 240,
-    maybachPriceEur: 380,
-    distanceKm: 42,
-    durationMin: 45,
-  },
-  {
-    id: "2",
-    origin: "Sabiha Gökçen Havalimanı (SAW)",
-    destination: "Karaköy / Galataport VIP",
-    vitoPriceEur: 160,
-    sprinterPriceEur: 260,
-    maybachPriceEur: 420,
-    distanceKm: 48,
-    durationMin: 55,
-  },
-  {
-    id: "3",
-    origin: "İstanbul (Tüm Bölgeler)",
-    destination: "Bodrum / Yalıkavak VIP Transfer",
-    vitoPriceEur: 750,
-    sprinterPriceEur: 1100,
-    maybachPriceEur: 1950,
-    distanceKm: 690,
-    durationMin: 420,
-  },
-];
-
 export default function FiyatlandirmaPage() {
-  const [routes] = useState<RoutePricing[]>(mockRoutes);
+  const [routes, setRoutes] = useState<RoutePricing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/pricing-rules")
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Fiyat tarifeleri yüklenemedi.");
+        return data;
+      })
+      .then((data) => {
+        const items = Array.isArray(data.rules) ? data.rules : [];
+        setRoutes(items.filter((item: any) => item.active !== false).map((item: any) => ({
+          id: item.id,
+          origin: "Antalya Havalimanı (AYT)",
+          destination: item.regionName,
+          vitoPriceEur: Number(item.basePriceSmall),
+          sprinterPriceEur: Number(item.basePriceLarge),
+          maybachPriceEur: Number(item.basePriceLarge * 1.7),
+          distanceKm: Number(item.km),
+          durationMin: Math.round(Number(item.km) * 1.2),
+        })));
+      })
+      .catch((err) => setError((err as Error).message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function deactivateRoute(id: string) {
+    if (!window.confirm("Bu fiyat tarifesi pasife alınsın mı?")) return;
+    const response = await fetch(`/api/pricing-rules/${id}`, { method: "DELETE" });
+    if (!response.ok) return setError("Tarife pasife alınamadı.");
+    setRoutes((current) => current.filter((route) => route.id !== id));
+  }
 
   return (
     <div className="space-y-6">
@@ -63,12 +63,15 @@ export default function FiyatlandirmaPage() {
           </p>
         </div>
 
-        <button className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-amber-500/20 hover:scale-105 transition-all">
+        <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70">
           <Plus className="h-4 w-4 stroke-[3]" />
-          <span>Yeni Rota Tarifesi Ekle</span>
+          <span>Yeni Tarife API ile</span>
         </button>
       </div>
 
+      {error && <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{error}</div>}
+      {loading && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Fiyat tarifeleri yükleniyor…</div>}
+      {!loading && !error && routes.length === 0 && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Aktif fiyat tarifesi bulunamadı.</div>}
       <div className="grid grid-cols-1 gap-4">
         {routes.map((r) => (
           <div
@@ -103,11 +106,11 @@ export default function FiyatlandirmaPage() {
               </div>
 
               <div className="flex items-center gap-2 border-l border-slate-800 pl-4">
-                <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:text-amber-400 hover:bg-slate-700 border border-slate-700/60 transition-all">
-                  <Edit className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Düzenle</span>
+                <button disabled className="inline-flex cursor-not-allowed items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 border border-slate-700/60">
+                  <Edit className="h-3.5 w-3.5" />
+                  <span>Düzenleme yakında</span>
                 </button>
-                <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 transition-all">
+                <button onClick={() => deactivateRoute(r.id)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 transition-all">
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Sil</span>
                 </button>

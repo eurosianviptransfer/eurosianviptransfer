@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Image as ImageIcon, Upload, Search, Trash2, Copy, Check } from "lucide-react";
 import { CmsNav } from "@/components/admin/cms/CmsNav";
 
@@ -12,32 +12,36 @@ interface MediaItem {
   createdAt: string;
 }
 
-const mockMediaList: MediaItem[] = [
-  {
-    id: "1",
-    name: "vito-vip-interior.jpg",
-    url: "/media-library/vito-vip.jpg",
-    size: "1.4 MB",
-    createdAt: "05 Ağu 2026",
-  },
-  {
-    id: "2",
-    name: "sprinter-executive.jpg",
-    url: "/media-library/sprinter-vip.jpg",
-    size: "2.1 MB",
-    createdAt: "04 Ağu 2026",
-  },
-  {
-    id: "3",
-    name: "istanbul-airport-vip.jpg",
-    url: "/media-library/ist-airport.jpg",
-    size: "890 KB",
-    createdAt: "02 Ağu 2026",
-  },
-];
-
 export default function CMSMediaPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [items, setItems] = useState<MediaItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/media")
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Medya listesi yüklenemedi.");
+        return data;
+      })
+      .then((data) => setItems((Array.isArray(data.results) ? data.results : []).map((item: any) => ({
+        id: item.id,
+        name: item.filename,
+        url: item.url,
+        size: typeof item.size === "number" ? `${(item.size / 1024 / 1024).toFixed(1)} MB` : "—",
+        createdAt: new Date(item.createdAt).toLocaleDateString("tr-TR"),
+      }))))
+      .catch((err) => setError((err as Error).message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function deleteMedia(id: string) {
+    if (!window.confirm("Bu medya dosyasını silmek istiyor musunuz?")) return;
+    const response = await fetch(`/api/admin/media/${id}`, { method: "DELETE" });
+    if (!response.ok) return setError("Medya dosyası silinemedi.");
+    setItems((current) => current.filter((item) => item.id !== id));
+  }
 
   const copyUrl = (id: string, url: string) => {
     navigator.clipboard.writeText(url);
@@ -65,7 +69,7 @@ export default function CMSMediaPage() {
             </p>
           </div>
 
-          <button className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105">
+          <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-black text-slate-300 opacity-70">
             <Upload className="h-4 w-4 stroke-[2.5]" />
             <span>Yeni Dosya Yükle</span>
           </button>
@@ -74,21 +78,24 @@ export default function CMSMediaPage() {
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Toplam dosya</p>
-            <p className="mt-1 text-xl font-black text-white">{mockMediaList.length}</p>
+            <p className="mt-1 text-xl font-black text-white">{items.length}</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Yükleme hacmi</p>
-            <p className="mt-1 text-xl font-black text-white">4.3 MB</p>
+            <p className="mt-1 text-xl font-black text-white">{items.length ? "Veritabanındaki kayıtlar" : "—"}</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Aktif asset</p>
-            <p className="mt-1 text-xl font-black text-white">12</p>
+            <p className="mt-1 text-xl font-black text-white">{items.length}</p>
           </div>
         </div>
       </div>
 
+      {error && <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{error}</div>}
+      {loading && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Medya kayıtları yükleniyor…</div>}
+      {!loading && !error && items.length === 0 && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Medya kaydı bulunamadı.</div>}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        {mockMediaList.map((m) => (
+        {items.map((m) => (
           <div
             key={m.id}
             className="group rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md hover:border-amber-500/40 transition-all flex flex-col justify-between"
@@ -121,6 +128,7 @@ export default function CMSMediaPage() {
               </button>
 
               <button
+                onClick={() => deleteMedia(m.id)}
                 aria-label="Dosyayı Sil"
                 className="p-1.5 rounded-xl bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 transition-all"
               >

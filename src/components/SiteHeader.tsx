@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LanguageProvider";
 import { getNavLabel } from "@/lib/nav-copy";
@@ -16,6 +16,14 @@ export default function SiteHeader({ logoUrl }: { logoUrl: string }) {
   const navApplyLabel = getNavLabel(locale, "applicationTrack");
   const navGreeterLabel = getNavLabel(locale, "greeter");
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Hide customer site header on admin dashboard & CMS pages
   if (pathname?.startsWith("/admin")) {
@@ -37,15 +45,16 @@ export default function SiteHeader({ logoUrl }: { logoUrl: string }) {
           className="navbar-toggler"
           type="button"
           aria-expanded={open}
+          aria-controls="site-navigation"
           aria-label="Toggle navigation"
           onClick={() => setOpen(!open)}
         >
           <span className="navbar-toggler-icon" />
         </button>
 
-        <div className={"collapse navbar-collapse" + (open ? " show" : "")}>
+        <div id="site-navigation" className={"collapse navbar-collapse" + (open ? " show" : "")}>
           <ul className="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-            <li className="nav-item"><Link className="nav-link" href={`/rezervasyon?airport=AYT&destination=&date=&passengers=2&lang=${locale}`}>{t.navBook}</Link></li>
+            <li className="nav-item"><Link className="nav-link" onClick={() => setOpen(false)} href={`/rezervasyon?airport=AYT&destination=&date=&passengers=2&lang=${locale}`}>{t.navBook}</Link></li>
             <li className="nav-item"><Link className="nav-link" href={`/takip?lang=${locale}`}>{t.navTrack}</Link></li>
             <li className="nav-item"><Link className="nav-link" href={`/karsilamaci-basvuru?lang=${locale}`}>{navGreeterLabel}</Link></li>
             <li className="nav-item"><Link className="nav-link" href={`/sofor-basvuru?lang=${locale}`}>{navDriverLabel}</Link></li>

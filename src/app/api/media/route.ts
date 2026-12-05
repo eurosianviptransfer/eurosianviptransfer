@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/security/request-controls";
+import { requireAdminSession } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
+  const session = await requireAdminSession();
+  if (!session) return NextResponse.json({ error: "Admin girişi gerekli." }, { status: 401 });
+
   const rate = await checkRateLimit(`media-create:${req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for") ?? "unknown"}`, 60, 3600);
   if (!rate.allowed) return NextResponse.json({ error: "Çok fazla istek. Lütfen daha sonra tekrar deneyin." }, { status: 429 });
 
