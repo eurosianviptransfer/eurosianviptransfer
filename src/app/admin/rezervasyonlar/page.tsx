@@ -143,13 +143,13 @@ function RezervasyonlarContent() {
         </div>
       )}
 
-      <div className="rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-5 shadow-2xl shadow-black/20">
+      <div className="rounded-2xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-3 shadow-2xl shadow-black/20 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
               <CalendarCheck className="h-3.5 w-3.5" /> Rezervasyon takibi
             </div>
-            <h1 className="mt-3 flex items-center gap-2.5 text-2xl font-black tracking-tight text-white">
+            <h1 className="mt-3 flex min-w-0 items-center gap-2.5 text-xl font-black tracking-tight text-white sm:text-2xl">
               <CalendarCheck className="h-7 w-7 text-amber-400" />
               VIP Transfer Rezervasyonları
             </h1>
@@ -195,7 +195,7 @@ function RezervasyonlarContent() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md md:flex-row md:items-center md:gap-4 md:p-4">
         {/* SEARCH */}
         <div className="relative flex-1">
           <input
@@ -209,7 +209,7 @@ function RezervasyonlarContent() {
         </div>
 
         {/* STATUS TABS */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:flex md:items-center md:overflow-x-auto md:pb-0">
           {[
             { label: "Tümü", value: "ALL" },
             { label: "Onaylananlar", value: "CONFIRMED" },
@@ -220,7 +220,7 @@ function RezervasyonlarContent() {
             <button
               key={tab.value}
               onClick={() => setStatusFilter(tab.value)}
-              className={`rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all shadow-sm ${
+              className={`w-full rounded-xl px-2 py-2 text-center text-xs font-bold whitespace-normal transition-all shadow-sm md:w-auto md:whitespace-nowrap md:px-4 ${
                 statusFilter === tab.value
                   ? "bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 shadow-amber-500/20 shadow-md scale-105"
                   : "bg-slate-950 text-slate-200 hover:text-white hover:bg-slate-800 border border-slate-800"
@@ -234,23 +234,37 @@ function RezervasyonlarContent() {
 
       {/* DATA TABLE */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl backdrop-blur-md overflow-hidden">
-        <div className="space-y-3 p-3 md:hidden">
-          {filteredBookings.map((booking) => (
-            <article key={booking.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+        <div className="space-y-3 p-2 md:hidden">
+          {loading ? (
+            <div className="py-10 text-center text-xs font-bold text-slate-400">Rezervasyonlar yükleniyor...</div>
+          ) : filteredBookings.length === 0 ? (
+            <div className="py-10 text-center text-xs font-bold text-slate-400">Arama kriterlerine uygun rezervasyon bulunamadı.</div>
+          ) : filteredBookings.map((booking) => (
+            <article key={booking.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs font-black text-amber-400">{booking.pnrCode}</div>
-                  <div className="mt-1 truncate text-sm font-bold text-white">{booking.customerName}</div>
+                  <div className="mt-1 break-words text-sm font-bold text-white">{booking.customerName}</div>
                 </div>
-                <button onClick={() => setEditingBooking(booking)} aria-label={`${booking.pnrCode} rezervasyonunu düzenle`} className="shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-amber-400">
-                  <Edit className="h-4 w-4" />
-                </button>
+                <div className="flex shrink-0 gap-1.5">
+                  <button onClick={() => setEditingBooking(booking)} aria-label={`${booking.pnrCode} rezervasyonunu düzenle`} className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2 text-amber-400">
+                    <Edit className="h-4 w-4" />
+                  </button>
+                  <button onClick={() => setDeletingBooking(booking)} aria-label={`${booking.pnrCode} rezervasyonunu sil`} className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-rose-400">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
               <div className="mt-3 grid gap-2 text-xs text-slate-300">
-                <div className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-amber-400" /><span className="break-words">{booking.pickupLocation} → {booking.dropoffLocation}</span></div>
+                <div className="flex min-w-0 gap-2"><MapPin className="h-4 w-4 shrink-0 text-amber-400" /><span className="min-w-0 break-words">{booking.pickupLocation} → {booking.dropoffLocation}</span></div>
                 <div>{booking.date} · {booking.time}</div>
-                <div>{booking.vehicleType} · {booking.passengers} yolcu</div>
-                <div className="font-bold text-amber-400">{booking.amount}</div>
+                <div>{booking.vehicleType} · {booking.passengers} yolcu · {booking.luggage} bagaj</div>
+                <div className="flex items-center justify-between gap-2 border-t border-slate-800 pt-2">
+                  <span className="font-black text-amber-400">{booking.amount}</span>
+                  <span className="text-right text-[10px] font-bold">
+                    {booking.status === "CONFIRMED" ? "Onaylandı" : booking.status === "PENDING" ? "Beklemede" : booking.status === "COMPLETED" ? "Tamamlandı" : "İptal Edildi"}
+                  </span>
+                </div>
               </div>
             </article>
           ))}
@@ -390,12 +404,12 @@ function RezervasyonlarContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
           <div ref={editDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Rezervasyon düzenleme" className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6 md:p-8">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <div className="shrink-0 rounded-2xl border border-amber-500/30 bg-amber-500/20 p-2 text-amber-400 sm:p-2.5">
                   <Edit className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="break-words text-base font-black text-white sm:text-lg">
                     Rezervasyon Düzenle & Detaylar
                   </h3>
                   <p className="text-xs font-semibold text-amber-400">
@@ -406,7 +420,8 @@ function RezervasyonlarContent() {
 
               <button
                 onClick={() => setEditingBooking(null)}
-                className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all"
+                aria-label="Rezervasyon düzenleme penceresini kapat"
+                className="shrink-0 rounded-xl bg-slate-800 p-2 text-slate-400 transition-all hover:bg-slate-700 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -540,17 +555,17 @@ function RezervasyonlarContent() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="grid grid-cols-1 gap-2 border-t border-slate-800 pt-4 sm:grid-cols-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setEditingBooking(null)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-700/80 bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700 hover:text-white transition-all"
+                  className="w-full rounded-xl border border-slate-700/80 bg-slate-800 px-5 py-2.5 text-xs font-bold text-slate-200 transition-all hover:bg-slate-700 hover:text-white"
                 >
                   İptal
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 hover:scale-105 transition-all"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105"
                 >
                   <Save className="h-4 w-4" />
                   <span>Değişiklikleri Kaydet</span>
@@ -577,16 +592,16 @@ function RezervasyonlarContent() {
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-2">
+            <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2 sm:gap-3">
               <button
                 onClick={() => setDeletingBooking(null)}
-                className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-200 hover:bg-slate-700 transition-all"
+                className="w-full rounded-xl border border-slate-700 bg-slate-800 px-5 py-2.5 text-xs font-bold text-slate-200 transition-all hover:bg-slate-700"
               >
                 Vazgeç
               </button>
               <button
                 onClick={handleDeleteConfirm}
-                className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white shadow-lg shadow-rose-600/30 transition-all"
+                className="w-full rounded-xl bg-rose-600 px-5 py-2.5 text-xs font-black text-white shadow-lg shadow-rose-600/30 transition-all hover:bg-rose-500"
               >
                 Evet, Sil
               </button>
@@ -600,13 +615,14 @@ function RezervasyonlarContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
           <div ref={addDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Manuel rezervasyon ekle" className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-              <h3 className="text-lg font-black text-white flex items-center gap-2">
+              <h3 className="min-w-0 break-words text-base font-black text-white flex items-center gap-2 sm:text-lg">
                 <Plus className="h-5 w-5 text-amber-400" />
                 Yeni Manuel VIP Rezervasyon Gir
               </h3>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white"
+                aria-label="Manuel rezervasyon penceresini kapat"
+                className="shrink-0 rounded-xl bg-slate-800 p-2 text-slate-400 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -616,17 +632,17 @@ function RezervasyonlarContent() {
               <p className="text-xs text-slate-300">
                 Telefon ile gelen veya doğrudan iletilen özel VIP transfer talebini sisteme ekleyin.
               </p>
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="grid grid-cols-1 gap-2 border-t border-slate-800 pt-4 sm:grid-cols-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-200"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-5 py-2.5 text-xs font-bold text-slate-200"
                 >
                   İptal
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20"
+                  className="w-full rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-5 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20"
                 >
                   Rezervasyonu Kaydet
                 </button>
