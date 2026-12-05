@@ -25,11 +25,12 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [isLoginPage, status, router]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    const modalOpen = mobileMenuOpen || commandKOpen || cmsDrawerOpen;
+    document.body.style.overflow = modalOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, commandKOpen, cmsDrawerOpen]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

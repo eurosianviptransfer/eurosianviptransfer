@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useModalA11y } from "@/components/admin/useModalA11y";
 import { X, Save, CheckCircle2, Globe2, Layers, Key, FileText, Sparkles } from "lucide-react";
 
 export interface CmsEntry {
@@ -36,6 +37,7 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
   });
 
   const [saving, setSaving] = useState(false);
+  const dialogRef = useModalA11y(isOpen, onClose);
   const [successMsg, setSuccessMsg] = useState(false);
 
   useEffect(() => {
@@ -81,7 +83,7 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
       <div className="fixed inset-0 bg-zinc-950/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
       <div className="fixed inset-y-0 right-0 flex w-full max-w-full sm:w-auto sm:pl-10">
-        <div className="w-full max-w-full border-l border-zinc-200 bg-white text-zinc-900 shadow-2xl flex flex-col sm:w-[32rem] sm:max-w-[32rem] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
+        <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={initialData ? "İçeriği düzenle" : "Yeni içerik ekle"} className="w-full max-w-full border-l border-zinc-200 bg-white text-zinc-900 shadow-2xl flex flex-col sm:w-[32rem] sm:max-w-[32rem] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
           {/* Drawer Header */}
           <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-3 py-3 sm:px-5 sm:py-4 dark:border-zinc-800 dark:bg-zinc-900/50">
             <div className="flex items-center gap-2.5">

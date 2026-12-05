@@ -20,6 +20,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { normalizeBookingForAdmin, type AdminBookingRow } from "@/lib/admin/admin-data";
+import { useModalA11y } from "@/components/admin/useModalA11y";
 
 type Booking = AdminBookingRow;
 
@@ -37,6 +38,9 @@ function RezervasyonlarContent() {
   const [deletingBooking, setDeletingBooking] = useState<Booking | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const editDialogRef = useModalA11y(Boolean(editingBooking), () => setEditingBooking(null));
+  const deleteDialogRef = useModalA11y(Boolean(deletingBooking), () => setDeletingBooking(null));
+  const addDialogRef = useModalA11y(isAddModalOpen, () => setIsAddModalOpen(false));
 
   useEffect(() => {
     const loadBookings = async () => {
@@ -384,7 +388,7 @@ function RezervasyonlarContent() {
       {/* DÜZENLEME & DETAY MODALI */}
       {editingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6 md:p-8">
+          <div ref={editDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Rezervasyon düzenleme" className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6 md:p-8">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
@@ -560,7 +564,7 @@ function RezervasyonlarContent() {
       {/* SİLME ONAY MODALI */}
       {deletingBooking && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-center text-slate-100 shadow-2xl sm:p-6">
+          <div ref={deleteDialogRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-label="Rezervasyonu silme onayı" className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-center text-slate-100 shadow-2xl sm:p-6">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
               <AlertTriangle className="h-7 w-7" />
             </div>
@@ -594,7 +598,7 @@ function RezervasyonlarContent() {
       {/* MANUEL EKLEME MODALI */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6">
+          <div ref={addDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Manuel rezervasyon ekle" className="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-4 text-slate-100 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <h3 className="text-lg font-black text-white flex items-center gap-2">
                 <Plus className="h-5 w-5 text-amber-400" />

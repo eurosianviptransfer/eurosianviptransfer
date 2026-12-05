@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useModalA11y } from "@/components/admin/useModalA11y";
 import {
   UserCheck,
   Search,
@@ -94,6 +95,10 @@ export default function PersonelPage() {
 
   const [actionLoading, setActionLoading] = useState(false);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+  const editDialogRef = useModalA11y(Boolean(editUserModal), () => setEditUserModal(null));
+  const deactivateDialogRef = useModalA11y(Boolean(deactivateModal), () => setDeactivateModal(null));
+  const rejectDialogRef = useModalA11y(Boolean(rejectAppModal), () => setRejectAppModal(null));
+  const passwordDialogRef = useModalA11y(Boolean(tempPasswordModal), () => setTempPasswordModal(null));
 
   // Fetch data
   async function loadData() {
@@ -808,7 +813,7 @@ export default function PersonelPage() {
       {/* MODAL 1: EDIT STAFF USER INFO */}
       {editUserModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
+          <div ref={editDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Personel bilgilerini düzenle" className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Edit3 className="h-5 w-5 text-amber-400" /> Personel Bilgilerini Düzenle
@@ -885,7 +890,7 @@ export default function PersonelPage() {
       {/* MODAL 2: DEACTIVATE STAFF (PASİFE ALMA GEREKÇESİ) */}
       {deactivateModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-rose-900/50 bg-slate-900 p-4 shadow-2xl sm:p-6">
+          <div ref={deactivateDialogRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-label="Personel hesabını pasife al" className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-rose-900/50 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-rose-400 flex items-center gap-2">
                 <Power className="h-5 w-5 text-rose-400" /> Personel Hesabını Pasife Al
@@ -938,7 +943,7 @@ export default function PersonelPage() {
       {/* MODAL 3: REJECT APPLICATION REASON */}
       {rejectAppModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
+          <div ref={rejectDialogRef} tabIndex={-1} role="alertdialog" aria-modal="true" aria-label="Başvuruyu reddet" className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-rose-400 flex items-center gap-2">
                 <XCircle className="h-5 w-5" /> Başvuruyu Reddet
@@ -989,7 +994,7 @@ export default function PersonelPage() {
       {/* MODAL 4: TEMP PASSWORD & WHATSAPP NOTIFICATION */}
       {tempPasswordModal && (
         <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-amber-500/30 bg-slate-900 p-4 shadow-2xl sm:p-6">
+          <div ref={passwordDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Geçici giriş şifresi" className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-amber-500/30 bg-slate-900 p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 className="text-lg font-bold text-amber-400 flex items-center gap-2">
                 <KeyRound className="h-5 w-5" /> Geçici Giriş Şifresi Üretildi
