@@ -425,16 +425,16 @@ export default function PersonelPage() {
         <button
           type="button"
           onClick={() => setActiveTab("applications")}
-          className={`relative flex min-w-0 items-center justify-center gap-2 border-b-2 px-2 py-3 text-sm font-bold transition-all cursor-pointer sm:px-4 ${
+          className={`relative flex min-w-0 items-center justify-center gap-1.5 overflow-hidden border-b-2 px-2 py-3 text-xs font-bold transition-all cursor-pointer sm:gap-2 sm:px-4 sm:text-sm ${
             activeTab === "applications"
               ? "border-amber-400 text-amber-400 bg-amber-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900"
           }`}
         >
           <FileText className="h-4 w-4" />
-          İş Başvuruları ({applications.length})
+          <span className="truncate">İş Başvuruları ({applications.length})</span>
           {applications.filter((a) => a.status === "PENDING").length > 0 && (
-            <span className="ml-1.5 px-2 py-0.5 text-[10px] font-black rounded-full bg-amber-500 text-slate-950">
+            <span className="ml-1 shrink-0 rounded-full bg-amber-500 px-1.5 py-0.5 text-[9px] font-black text-slate-950 sm:ml-1.5 sm:px-2 sm:text-[10px]">
               {applications.filter((a) => a.status === "PENDING").length} Yeni
             </span>
           )}

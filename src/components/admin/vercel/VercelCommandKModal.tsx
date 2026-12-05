@@ -119,7 +119,7 @@ export const VercelCommandKModal: React.FC<VercelCommandKModalProps> = ({ isOpen
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-zinc-800 bg-zinc-900/50 px-4 py-2 text-[11px] text-zinc-500 font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 bg-zinc-900/50 px-3 py-2 text-[11px] text-zinc-500 font-mono sm:px-4">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px]">↑↓</kbd> Gezin
@@ -128,7 +128,7 @@ export const VercelCommandKModal: React.FC<VercelCommandKModalProps> = ({ isOpen
               <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px]">↵</kbd> Seç
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-zinc-400 font-sans font-semibold">
+          <div className="hidden items-center gap-1.5 text-zinc-400 font-sans font-semibold sm:flex">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
             <span>Vercel Geist Command Center</span>
           </div>

@@ -232,7 +232,7 @@ export const VercelCmsPage: React.FC = () => {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-2 py-1 text-[11px] text-zinc-700 dark:text-zinc-300 focus:border-zinc-400 focus:outline-none hidden sm:block"
+            className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2 py-2 text-[11px] text-zinc-700 sm:w-auto sm:py-1 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 focus:border-zinc-400 focus:outline-none"
           >
             <option value="ALL">Tüm Durumlar</option>
             <option value="PUBLISHED">Yayında</option>

@@ -79,10 +79,10 @@ export default function FiyatlandirmaPage() {
             className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-xl backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-amber-500/30 transition-all"
           >
             <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-white">
-                <span>{r.origin}</span>
-                <ArrowRight className="h-4 w-4 text-amber-400 shrink-0" />
-                <span className="text-amber-400">{r.destination}</span>
+              <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold text-white">
+                <span className="break-words">{r.origin}</span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-amber-400" />
+                <span className="min-w-0 break-words text-amber-400">{r.destination}</span>
               </div>
               <p className="text-xs text-slate-400 mt-1">
                 Tahmini Mesafe: {r.distanceKm} km • Yolculuk Süresi: ~{r.durationMin} dakika

@@ -215,7 +215,7 @@ export const VercelCmsDrawer: React.FC<VercelCmsDrawerProps> = ({
           </form>
 
           {/* Drawer Footer */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-zinc-200 bg-zinc-50 px-3 py-3 sm:px-5 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-zinc-200 bg-zinc-50 px-3 py-3 sm:flex sm:items-center sm:justify-between sm:px-5 dark:border-zinc-800 dark:bg-zinc-900/60">
             <button
               type="button"
               onClick={onClose}
