@@ -33,7 +33,7 @@ export default function OperasyonPage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
             <Sparkles className="h-3.5 w-3.5" /> Operasyon merkezi
           </div>
-          <h1 className="mt-3 flex items-center gap-2.5 text-2xl font-black tracking-tight text-white">
+          <h1 className="mt-3 flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-2.5 sm:text-2xl">
             <Compass className="h-7 w-7 text-amber-400" />
             Canlı VIP Operasyon & Takip Paneli
           </h1>
@@ -42,13 +42,13 @@ export default function OperasyonPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold text-emerald-400">
+        <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-center text-[11px] font-bold text-emerald-400 sm:w-auto sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-xs">
           <Radio className="h-4 w-4 animate-ping" />
           <span>Sistem Canlı Bağlı (Pusher Realtime Active)</span>
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg shadow-black/10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">{stat.label}</p>
@@ -61,12 +61,12 @@ export default function OperasyonPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl backdrop-blur-md lg:col-span-8">
-          <div className="relative z-10 flex items-center justify-between">
+        <div className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md sm:min-h-[420px] sm:p-6 lg:col-span-8">
+          <div className="relative z-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="flex items-center gap-2 text-sm font-bold text-white">
               <Navigation className="h-4 w-4 text-amber-400" /> İstanbul & Marmara Canlı VIP Harita
             </h3>
-            <span className="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-bold text-slate-400">
+            <span className="w-fit rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] font-bold text-slate-400">
               14 Araç Görevde
             </span>
           </div>
@@ -83,14 +83,14 @@ export default function OperasyonPage() {
             </p>
           </div>
 
-          <div className="relative z-10 flex flex-col gap-2 border-t border-slate-800/80 pt-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative z-10 grid grid-cols-1 gap-2 border-t border-slate-800/80 pt-4 text-xs text-slate-400 sm:grid-cols-3 sm:items-center">
             <span>IST Havalimanı Karşılama: <strong className="text-white">6 Araç</strong></span>
             <span>SAW Havalimanı Karşılama: <strong className="text-white">4 Araç</strong></span>
             <span>Şehirlerarası Yolda: <strong className="text-white">4 Araç</strong></span>
           </div>
         </div>
 
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl backdrop-blur-md lg:col-span-4">
+        <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md sm:p-6 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-base font-bold text-white">
               <Car className="h-4 w-4 text-amber-400" /> Anlık Aktif Transferler
@@ -103,13 +103,13 @@ export default function OperasyonPage() {
           <div className="space-y-3">
             {trips.map((trip, idx) => (
               <div key={idx} className="rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs space-y-1">
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="font-mono font-bold text-amber-400">{trip.pnr}</span>
-                  <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-bold text-emerald-400">{trip.status}</span>
+                  <span className="shrink-0 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-center font-bold text-emerald-400">{trip.status}</span>
                 </div>
                 <div className="font-bold text-white">{trip.driver}</div>
-                <div className="flex items-center gap-1 text-slate-400">
-                  <MapPin className="h-3 w-3 text-slate-500" /> {trip.route}
+                <div className="flex min-w-0 items-start gap-1 text-slate-400">
+                  <MapPin className="h-3 w-3 shrink-0 text-slate-500" /> <span className="min-w-0 break-words">{trip.route}</span>
                 </div>
               </div>
             ))}

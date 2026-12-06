@@ -54,13 +54,13 @@ export default function CMSMediaPage() {
       {/* CMS pill menu */}
       <CmsNav />
 
-      <div className="rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-5 shadow-2xl shadow-black/20">
+      <div className="rounded-2xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-3 shadow-2xl shadow-black/20 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
               <ImageIcon className="h-3.5 w-3.5" /> Medya yönetimi
             </div>
-            <h1 className="mt-3 flex items-center gap-2.5 text-2xl font-black tracking-tight text-white">
+            <h1 className="mt-3 flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-2.5 sm:text-2xl">
               <ImageIcon className="h-7 w-7 text-amber-400" />
               Medya Kütüphanesi
             </h1>
@@ -69,13 +69,13 @@ export default function CMSMediaPage() {
             </p>
           </div>
 
-          <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-black text-slate-300 opacity-70">
+          <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-black text-slate-300 opacity-70 sm:w-auto">
             <Upload className="h-4 w-4 stroke-[2.5]" />
             <span>Yeni Dosya Yükle</span>
           </button>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Toplam dosya</p>
             <p className="mt-1 text-xl font-black text-white">{items.length}</p>
@@ -94,7 +94,7 @@ export default function CMSMediaPage() {
       {error && <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">{error}</div>}
       {loading && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Medya kayıtları yükleniyor…</div>}
       {!loading && !error && items.length === 0 && <div className="rounded-xl border border-slate-800 px-4 py-8 text-center text-slate-400">Medya kaydı bulunamadı.</div>}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {items.map((m) => (
           <div
             key={m.id}
@@ -105,11 +105,11 @@ export default function CMSMediaPage() {
             </div>
 
             <div className="mt-3 space-y-1">
-              <p className="text-xs font-bold text-white truncate">{m.name}</p>
+              <p className="min-w-0 truncate text-xs font-bold text-white">{m.name}</p>
               <p className="text-[11px] font-semibold text-slate-400">{m.size} • {m.createdAt}</p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 justify-between">
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800 pt-3">
               <button
                 onClick={() => copyUrl(m.id, m.url)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 border border-amber-500/30 transition-all"

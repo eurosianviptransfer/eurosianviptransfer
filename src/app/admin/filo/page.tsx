@@ -36,13 +36,13 @@ export default function FiloPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-5 shadow-2xl shadow-black/20">
+      <div className="rounded-2xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-3 shadow-2xl shadow-black/20 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
               <Car className="h-3.5 w-3.5" /> Filo kontrol merkezi
             </div>
-            <h1 className="mt-3 flex items-center gap-3 text-2xl font-black tracking-tight text-white">
+            <h1 className="mt-3 flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-3 sm:text-2xl">
               <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-2.5 text-amber-400">
                 <Car className="h-6 w-6" />
               </div>
@@ -56,14 +56,14 @@ export default function FiloPage() {
           <button
             type="button"
             onClick={fetchFleet}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 transition-all hover:bg-slate-700"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-200 transition-all hover:bg-slate-700 sm:w-auto"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-amber-400" : ""}`} />
             Yenile
           </button>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Araç sayısı</p>
             <p className="mt-1 text-xl font-black text-white">{vehicles.length}</p>

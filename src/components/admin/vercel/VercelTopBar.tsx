@@ -45,7 +45,7 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
     "Yönetim Paneli";
 
   return (
-    <header className="sticky top-0 z-30 flex min-h-16 w-full items-center justify-between gap-2 border-b border-slate-800/80 bg-[#080b13]/95 px-2 py-2 shadow-md backdrop-blur-md sm:px-4 lg:px-8">
+    <header className="sticky top-0 z-30 flex min-h-16 w-full items-center justify-between gap-1 border-b border-slate-800/80 bg-[#080b13]/95 px-1 py-2 shadow-md backdrop-blur-md sm:gap-2 sm:px-4 lg:px-8">
       {/* LEFT: Mobile Menu Button & Breadcrumb Navigation */}
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
@@ -65,7 +65,7 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
             <ShieldCheck className="h-4 w-4 text-amber-400" /> Admin
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-600 hidden sm:inline" />
-          <h1 className="truncate text-sm font-black tracking-tight text-white sm:text-base">
+          <h1 className="max-w-[38vw] truncate text-sm font-black tracking-tight text-white sm:max-w-none sm:text-base">
             {title}
           </h1>
         </div>

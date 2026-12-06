@@ -105,7 +105,7 @@ export const VercelSidebar: React.FC<SidebarProps> = ({
         role="dialog"
         aria-modal={isMobileOpen ? "true" : undefined}
         aria-label="Admin menüsü"
-        className={`fixed top-0 left-0 bottom-0 z-50 w-72 bg-[#0b0f19] border-r border-slate-800/80 text-slate-200 flex flex-col justify-between transition-transform duration-300 ease-out shadow-2xl lg:translate-x-0 ${
+        className={`fixed bottom-0 left-0 top-0 z-50 w-[min(18rem,calc(100vw-2rem))] border-r border-slate-800/80 bg-[#0b0f19] text-slate-200 flex flex-col justify-between transition-transform duration-300 ease-out shadow-2xl lg:w-72 lg:translate-x-0 ${
           isMobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

@@ -178,9 +178,9 @@ export const VercelCmsPage: React.FC = () => {
       )}
 
       {/* PAGE HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+      <div className="flex flex-col gap-3 border-b border-zinc-200 pb-2 dark:border-zinc-800 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+          <h1 className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             İçerik Yönetim Sistemi (CMS)
             <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 dark:bg-emerald-500/10 px-2 py-0.2 text-[9px] font-mono text-blue-700 dark:text-emerald-400 border border-blue-200 dark:border-emerald-500/20">
               {contents.length} Kayıt
@@ -241,7 +241,7 @@ export const VercelCmsPage: React.FC = () => {
         </div>
 
         {/* View Mode Switcher */}
-        <div className="flex items-center gap-1 border-l border-zinc-200 dark:border-zinc-800 pl-2">
+        <div className="flex w-full items-center justify-end gap-1 border-t border-zinc-200 pt-2 sm:w-auto sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0 dark:border-zinc-800">
           <button
             onClick={() => setViewMode("list")}
             className={`p-1 rounded text-[11px] transition-colors ${
@@ -270,7 +270,7 @@ export const VercelCmsPage: React.FC = () => {
       {/* CONTENT PRESENTATION */}
       {viewMode === "list" ? (
         <>
-          <div className="space-y-2 md:hidden">
+          <div className="space-y-2 lg:hidden">
             {filteredContents.map((item) => (
               <article key={item.id} className="rounded-lg border border-zinc-200 bg-white p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">{item.title}</h3><code className="mt-1 block break-all text-[10px] text-zinc-500">{item.key}</code></div><span className="shrink-0 text-[10px] font-bold text-zinc-500">{item.lang}</span></div>
@@ -279,7 +279,7 @@ export const VercelCmsPage: React.FC = () => {
               </article>
             ))}
           </div>
-        <div className="hidden overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-sm md:block dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="hidden overflow-x-auto rounded-lg border border-zinc-200 bg-white shadow-sm lg:block dark:border-zinc-800 dark:bg-zinc-900/40">
           <table className="w-full text-left text-[11px]">
             <thead className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono uppercase text-zinc-500 dark:text-zinc-400">
               <tr>

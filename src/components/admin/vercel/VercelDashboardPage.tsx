@@ -90,11 +90,11 @@ export const VercelDashboardPage: React.FC = () => {
   ];
 
   return (
-    <div className="container-fluid p-0">
-      <div className="row g-3">
-        <div className="col-12">
+    <div className="w-full min-w-0 p-0">
+      <div className="grid grid-cols-1">
+        <div className="min-w-0">
           <div className="card admin-hero shadow-sm border-0">
-            <div className="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-start align-items-lg-center">
+            <div className="flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-center">
               <div>
                 <span className="badge admin-badge mb-3">
                   <Sparkles size={14} /> Yönetim Merkezi
@@ -104,7 +104,7 @@ export const VercelDashboardPage: React.FC = () => {
                   Rezervasyonlar, filo durumu ve operasyonel hızın tek ekranda görüldüğü modern bir kontrol paneli.
                 </p>
               </div>
-              <div className="d-flex flex-wrap gap-2">
+              <div className="grid w-full gap-2 sm:w-auto sm:grid-cols-2 lg:flex lg:flex-wrap">
                 <Link href="/admin/rezervasyonlar" className="btn btn-admin-primary">
                   <Plus size={16} /> Yeni Rezervasyon
                 </Link>
@@ -117,18 +117,18 @@ export const VercelDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="row g-3 mt-1">
+      <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
-          <div key={item.title} className="col-12 col-md-6 col-lg-3">
+          <div key={item.title} className="min-w-0">
             <div className="card h-100 admin-stat-card">
-              <div className="d-flex justify-content-between align-items-start">
+              <div className="flex min-w-0 items-start justify-between gap-2">
                 <div>
                   <p className="admin-stat-title">{item.title}</p>
                   <h3 className="admin-stat-value">{item.value}</h3>
                 </div>
                 <div className="admin-stat-icon">{item.icon}</div>
               </div>
-              <div className="d-flex justify-content-between align-items-center mt-3">
+              <div className="mt-3 flex min-w-0 items-center justify-between gap-2">
                 <span className="admin-helper">{item.helper}</span>
                 <span className="badge admin-chip">{item.badge}</span>
               </div>
@@ -137,11 +137,11 @@ export const VercelDashboardPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="row g-3 mt-1">
-        <div className="col-12 col-xl-8">
+      <div className="mt-3 grid grid-cols-1 gap-3 xl:grid-cols-12">
+        <div className="min-w-0 xl:col-span-8">
           <div className="card h-100 admin-panel">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <div>
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <div className="min-w-0">
                 <h2 className="admin-panel-title">Bugünün performansı</h2>
                 <p className="admin-panel-subtitle">Bugün planlanan ve tamamlanan transferlerin akış durumu.</p>
               </div>
@@ -152,10 +152,10 @@ export const VercelDashboardPage: React.FC = () => {
               <div className="alert admin-alert" role="alert">{error}</div>
             ) : (
               <>
-                <div className="row g-3">
-                  <div className="col-12 col-lg-6">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  <div className="min-w-0">
                     <div className="admin-progress-card">
-                      <div className="d-flex justify-content-between align-items-center mb-2">
+                      <div className="mb-2 flex items-center justify-between gap-2">
                         <span className="admin-progress-label">Onay Bekleyen</span>
                         <span className="admin-progress-value">{overview?.pendingBookings ?? 14}</span>
                       </div>
@@ -164,9 +164,9 @@ export const VercelDashboardPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="col-12 col-lg-6">
+                  <div className="min-w-0">
                     <div className="admin-progress-card">
-                      <div className="d-flex justify-content-between align-items-center mb-2">
+                      <div className="mb-2 flex items-center justify-between gap-2">
                         <span className="admin-progress-label">Onaylı Rezervasyon</span>
                         <span className="admin-progress-value">{overview?.approvedBookings ?? 76}</span>
                       </div>
@@ -178,25 +178,16 @@ export const VercelDashboardPage: React.FC = () => {
                 </div>
 
                 <div className="mt-4 admin-list">
-                  <div className="d-flex align-items-center justify-content-between py-2 border-bottom border-white-10">
-                    <div className="d-flex align-items-center gap-2">
-                      <LayoutDashboard size={16} className="text-primary" />
-                      <span>Operasyon odası</span>
-                    </div>
+                  <div className="flex flex-col gap-1 border-b border-white/10 py-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-2"><LayoutDashboard size={16} className="text-primary" /><span>Operasyon odası</span></div>
                     <span className="admin-helper">12 görev aktif</span>
                   </div>
-                  <div className="d-flex align-items-center justify-content-between py-2 border-bottom border-white-10">
-                    <div className="d-flex align-items-center gap-2">
-                      <CalendarRange size={16} className="text-primary" />
-                      <span>Akşam transferleri</span>
-                    </div>
+                  <div className="flex flex-col gap-1 border-b border-white/10 py-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-2"><CalendarRange size={16} className="text-primary" /><span>Akşam transferleri</span></div>
                     <span className="admin-helper">08:30 / 19:40</span>
                   </div>
-                  <div className="d-flex align-items-center justify-content-between py-2">
-                    <div className="d-flex align-items-center gap-2">
-                      <Users2 size={16} className="text-primary" />
-                      <span>Yolcu ekibi güncellemesi</span>
-                    </div>
+                  <div className="flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-2"><Users2 size={16} className="text-primary" /><span>Yolcu ekibi güncellemesi</span></div>
                     <span className="admin-helper">Tamamlandı</span>
                   </div>
                 </div>
@@ -205,11 +196,11 @@ export const VercelDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="col-12 col-xl-4">
+        <div className="min-w-0 xl:col-span-4">
           <div className="card h-100 admin-panel">
             <h2 className="admin-panel-title">Hızlı aksiyonlar</h2>
             <p className="admin-panel-subtitle">En sık kullanılan yönetim işlemleri.</p>
-            <div className="d-grid gap-2">
+            <div className="grid gap-2">
               <Link href="/admin/rezervasyonlar" className="btn btn-admin-primary justify-content-between">
                 <span>Rezervasyonları Gör</span>
                 <ArrowRight size={16} />
@@ -225,7 +216,7 @@ export const VercelDashboardPage: React.FC = () => {
             </div>
 
             <div className="mt-4 admin-mini-card">
-              <div className="d-flex align-items-center gap-2 mb-2">
+              <div className="mb-2 flex items-center gap-2">
                 <TrendingUp size={16} className="text-primary" />
                 <span className="admin-panel-title">Haftalık trend</span>
               </div>
@@ -238,11 +229,11 @@ export const VercelDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="row g-3 mt-1">
-        <div className="col-12">
+      <div className="mt-3 grid grid-cols-1 gap-3">
+        <div className="min-w-0">
           <div className="card admin-panel">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <div>
+            <div className="mb-3 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+              <div className="min-w-0">
                 <h2 className="admin-panel-title">Son transferler</h2>
                 <p className="admin-panel-subtitle">En son güncellenen transfer kayıtları.</p>
               </div>
@@ -251,48 +242,26 @@ export const VercelDashboardPage: React.FC = () => {
               </Link>
             </div>
 
-            <div className="table-responsive">
-              <table className="table admin-table">
-                <thead>
-                  <tr>
-                    <th>Yolcu</th>
-                    <th>Güzergah</th>
-                    <th>Araç</th>
-                    <th>Tarih</th>
-                    <th>Durum</th>
-                  </tr>
-                </thead>
+            <div className="grid gap-2 md:hidden">
+              {[
+                ["Alexander Wright", "TK2410 • AYT T1", "AYT → Maxx Royal Belek", "Maybach VIP", "08:30 • Bugün", "Karşılandı"],
+                ["Elena Rostova", "SU2142 • AYT T2", "AYT → Rixos Tekirova", "Mercedes Vito", "19:40 • Bugün", "Yolda"],
+                ["Michael Chen", "BA1020 • AYT T3", "AYT → Gloria Serenity", "Sprinter VIP", "22:15 • Bugün", "Bekliyor"],
+              ].map(([name, flight, route, vehicle, time, status]) => (
+                <article key={name} className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                  <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="font-semibold text-white">{name}</div><small className="admin-helper break-words">{flight}</small></div><span className="badge admin-chip shrink-0">{status}</span></div>
+                  <div className="mt-3 grid gap-1.5 text-xs text-slate-300"><div className="break-words">{route}</div><div>{vehicle}</div><div>{time}</div></div>
+                </article>
+              ))}
+            </div>
+
+            <div className="hidden overflow-x-auto md:block">
+              <table className="table admin-table min-w-[720px]">
+                <thead><tr><th>Yolcu</th><th>Güzergah</th><th>Araç</th><th>Tarih</th><th>Durum</th></tr></thead>
                 <tbody>
-                  <tr>
-                    <td>
-                      <div className="fw-semibold">Alexander Wright</div>
-                      <small className="admin-helper">TK2410 • AYT T1</small>
-                    </td>
-                    <td>AYT → Maxx Royal Belek</td>
-                    <td>Maybach VIP</td>
-                    <td>08:30 • Bugün</td>
-                    <td><span className="badge admin-chip">Karşılandı</span></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div className="fw-semibold">Elena Rostova</div>
-                      <small className="admin-helper">SU2142 • AYT T2</small>
-                    </td>
-                    <td>AYT → Rixos Tekirova</td>
-                    <td>Mercedes Vito</td>
-                    <td>19:40 • Bugün</td>
-                    <td><span className="badge admin-chip">Yolda</span></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div className="fw-semibold">Michael Chen</div>
-                      <small className="admin-helper">BA1020 • AYT T3</small>
-                    </td>
-                    <td>AYT → Gloria Serenity</td>
-                    <td>Sprinter VIP</td>
-                    <td>22:15 • Bugün</td>
-                    <td><span className="badge admin-chip">Bekliyor</span></td>
-                  </tr>
+                  <tr><td><div className="fw-semibold">Alexander Wright</div><small className="admin-helper">TK2410 • AYT T1</small></td><td>AYT → Maxx Royal Belek</td><td>Maybach VIP</td><td>08:30 • Bugün</td><td><span className="badge admin-chip">Karşılandı</span></td></tr>
+                  <tr><td><div className="fw-semibold">Elena Rostova</div><small className="admin-helper">SU2142 • AYT T2</small></td><td>AYT → Rixos Tekirova</td><td>Mercedes Vito</td><td>19:40 • Bugün</td><td><span className="badge admin-chip">Yolda</span></td></tr>
+                  <tr><td><div className="fw-semibold">Michael Chen</div><small className="admin-helper">BA1020 • AYT T3</small></td><td>AYT → Gloria Serenity</td><td>Sprinter VIP</td><td>22:15 • Bugün</td><td><span className="badge admin-chip">Bekliyor</span></td></tr>
                 </tbody>
               </table>
             </div>

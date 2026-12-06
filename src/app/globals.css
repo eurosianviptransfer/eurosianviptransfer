@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
 /* Görsel kimlik: demo/App.jsx'teki "Mediterranean dusk" tasarım token'ları
    (C nesnesi) buraya CSS custom property olarak taşındı. Gerçek sayfalar artık
    inline style yerine bu değişkenleri ve aşağıdaki yardımcı sınıfları kullanıyor. */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 /* Admin Panel High Contrast & Readability Reset */
 .dark {
@@ -1276,6 +1278,14 @@ html[dir="rtl"] .ev-route-line, html[dir="rtl"] .ev-booking-fields { direction: 
 }
 
 @media (max-width: 420px) {
+  .ev-tabs {
+    overflow-x: auto;
+  }
+  .ev-tab {
+    min-width: 88px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
   .ev-page { padding-inline: 12px; }
   .ev-page--wide { padding-inline: 12px; }
   .ev-card { padding: 14px; }

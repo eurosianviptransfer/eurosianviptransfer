@@ -234,7 +234,7 @@ function RezervasyonlarContent() {
 
       {/* DATA TABLE */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl backdrop-blur-md overflow-hidden">
-        <div className="space-y-3 p-2 md:hidden">
+        <div className="space-y-3 p-2 lg:hidden">
           {loading ? (
             <div className="py-10 text-center text-xs font-bold text-slate-400">Rezervasyonlar yükleniyor...</div>
           ) : filteredBookings.length === 0 ? (
@@ -269,7 +269,7 @@ function RezervasyonlarContent() {
             </article>
           ))}
         </div>
-        <div className="hidden overflow-x-auto md:block">
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full text-left text-sm text-slate-200">
             <thead className="bg-slate-950 text-xs font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800">
               <tr>

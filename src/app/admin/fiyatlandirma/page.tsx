@@ -52,9 +52,9 @@ export default function FiyatlandirmaPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
+          <h1 className="flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-2.5 sm:text-2xl">
             <MapPin className="h-7 w-7 text-amber-400" />
             Transfer Bölgeleri & Fiyatlandırma Tarifesi
           </h1>
@@ -63,7 +63,7 @@ export default function FiyatlandirmaPage() {
           </p>
         </div>
 
-        <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70">
+        <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70 sm:w-auto">
           <Plus className="h-4 w-4 stroke-[3]" />
           <span>Yeni Tarife API ile</span>
         </button>
@@ -76,7 +76,7 @@ export default function FiyatlandirmaPage() {
         {routes.map((r) => (
           <div
             key={r.id}
-            className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-xl backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-amber-500/30 transition-all"
+            className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900/90 p-3 shadow-xl backdrop-blur-md transition-all hover:border-amber-500/30 sm:p-5 lg:flex-row lg:items-center lg:gap-6"
           >
             <div>
               <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold text-white">
@@ -89,28 +89,28 @@ export default function FiyatlandirmaPage() {
               </p>
             </div>
 
-            <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
-              <div className="rounded-xl bg-slate-950 px-3.5 py-2 border border-slate-800 text-center">
+            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 lg:w-auto lg:flex lg:flex-wrap lg:items-center">
+              <div className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-center sm:w-auto">
                 <span className="block text-[10px] text-slate-400 uppercase font-bold">Vito VIP</span>
                 <span className="text-sm font-black text-amber-400">€{r.vitoPriceEur}</span>
               </div>
 
-              <div className="rounded-xl bg-slate-950 px-3.5 py-2 border border-slate-800 text-center">
+              <div className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-center sm:w-auto">
                 <span className="block text-[10px] text-slate-400 uppercase font-bold">Sprinter VIP</span>
                 <span className="text-sm font-black text-amber-400">€{r.sprinterPriceEur}</span>
               </div>
 
-              <div className="rounded-xl bg-slate-950 px-3.5 py-2 border border-slate-800 text-center">
+              <div className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-center sm:w-auto">
                 <span className="block text-[10px] text-slate-400 uppercase font-bold">Maybach VIP</span>
                 <span className="text-sm font-black text-amber-400">€{r.maybachPriceEur}</span>
               </div>
 
-              <div className="flex w-full flex-wrap items-center gap-2 border-t border-slate-800 pt-3 md:w-auto md:border-l md:border-t-0 md:pl-4 md:pt-0">
-                <button disabled className="inline-flex cursor-not-allowed items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 border border-slate-700/60">
+              <div className="flex w-full flex-col gap-2 border-t border-slate-800 pt-3 sm:col-span-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+                <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-slate-700/60 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-500 sm:w-auto">
                   <Edit className="h-3.5 w-3.5" />
                   <span>Düzenleme yakında</span>
                 </button>
-                <button onClick={() => deactivateRoute(r.id)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 transition-all">
+                <button onClick={() => deactivateRoute(r.id)} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 transition-all hover:bg-rose-500/20 sm:w-auto">
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Sil</span>
                 </button>

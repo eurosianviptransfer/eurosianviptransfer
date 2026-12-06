@@ -216,7 +216,7 @@ function CreatePanel({ tab, drivers, onCreated }: { tab: "vehicles" | "drivers" 
 
   return (
     <div style={{ marginTop: 14 }}>
-      <button className="ev-btn" onClick={() => { setOpen((value) => !value); setCreatedCredentials(null); }}>
+      <button className="ev-btn w-full sm:w-auto" onClick={() => { setOpen((value) => !value); setCreatedCredentials(null); }}>
         {open ? "Formu kapat" : `+ Yeni ${isVehicle ? "araç" : tab === "drivers" ? "şoför" : "karşılamacı"} ekle`}
       </button>
 
@@ -313,9 +313,9 @@ function PersonCard({ person, editing, saving, onEdit, onCancel, onSave, onReset
           <label className="ev-choice"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} /> Aktif personel</label>
 
           <div className="ev-actions" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ display: "flex", gap: 6 }}>
-              <button className="ev-btn" style={{ flex: 1 }} disabled={saving} onClick={() => onSave({ name, phone, active })}>{saving ? "Kaydediliyor…" : "Kaydet"}</button>
-              <button className="ev-btn ev-btn--ghost" onClick={onCancel}>Vazgeç</button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button className="ev-btn w-full sm:flex-1" disabled={saving} onClick={() => onSave({ name, phone, active })}>{saving ? "Kaydediliyor…" : "Kaydet"}</button>
+              <button className="ev-btn ev-btn--ghost w-full sm:w-auto" onClick={onCancel}>Vazgeç</button>
             </div>
             <button className="ev-btn" style={{ background: "rgba(239, 68, 68, 0.2)", color: "#ef4444", border: "1px solid rgba(239, 68, 68, 0.3)" }} disabled={saving} onClick={onResetPassword}>
               🔑 Şifreyi Sıfırla

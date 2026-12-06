@@ -36,13 +36,13 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-5 shadow-2xl shadow-black/20">
+      <div className="rounded-2xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-3 shadow-2xl shadow-black/20 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
               <ShieldCheck className="h-3.5 w-3.5" /> Erişim yönetimi
             </div>
-            <h1 className="mt-3 flex items-center gap-2.5 text-2xl font-black tracking-tight text-white">
+            <h1 className="mt-3 flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-2.5 sm:text-2xl">
               <Users className="h-7 w-7 text-amber-400" />
               Yöneticiler & Kullanıcı Yetkileri
             </h1>
@@ -51,13 +51,13 @@ export default function UsersPage() {
             </p>
           </div>
 
-          <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70">
+          <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70 sm:w-auto">
             <Plus className="h-4 w-4 stroke-[3]" />
             <span>Davet akışı yakında</span>
           </button>
         </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3">
             <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Toplam kullanıcı</p>
             <p className="mt-1 text-xl font-black text-white">{users.length}</p>
@@ -74,14 +74,15 @@ export default function UsersPage() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 shadow-xl backdrop-blur-md">
-        <div className="space-y-3 p-3 md:hidden">
+        <div className="space-y-3 p-3 lg:hidden">
           {users.map((u) => (
             <article key={u.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-              <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="truncate text-sm font-bold text-white">{u.name}</div><div className="mt-1 break-all text-xs text-slate-400">{u.email}</div></div><span className="shrink-0 text-[10px] font-bold text-emerald-400">{u.status}</span></div>
+              <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="break-words text-sm font-bold text-white">{u.name}</div><div className="mt-1 break-all text-xs text-slate-400">{u.email}</div></div><span className="shrink-0 text-[10px] font-bold text-emerald-400">{u.status}</span></div>
+              <div className="mt-3 grid gap-1.5 text-xs text-slate-300"><span>{u.role === "SUPER_ADMIN" ? "Süper Yönetici" : "Operasyon Yöneticisi"}</span><span className="text-slate-400">{u.createdAt}</span></div>
             </article>
           ))}
         </div>
-        <div className="hidden overflow-x-auto md:block">
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full text-left text-sm text-slate-300">
             <thead className="border-b border-slate-800 bg-slate-950 text-xs font-semibold uppercase tracking-wider text-slate-400">
               <tr>

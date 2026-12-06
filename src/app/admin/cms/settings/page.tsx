@@ -147,13 +147,13 @@ export default function CMSSettingsPage() {
       {/* CMS Pill Nav */}
       <CmsNav />
 
-      <div className="rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-5 shadow-2xl shadow-black/20">
+      <div className="rounded-2xl border border-slate-800 bg-[linear-gradient(135deg,rgba(8,16,31,0.96),rgba(15,23,42,0.96))] p-3 shadow-2xl shadow-black/20 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
               <Settings className="h-3.5 w-3.5" /> Site ayarları
             </div>
-            <h1 className="mt-3 flex items-center gap-2.5 text-2xl font-black tracking-tight text-white">
+            <h1 className="mt-3 flex min-w-0 items-center gap-2 text-xl font-black tracking-tight text-white sm:gap-2.5 sm:text-2xl">
               <Settings className="h-7 w-7 text-amber-400" />
               Site Ayarları & Kurumsal Logo Yönetimi
             </h1>
@@ -166,7 +166,7 @@ export default function CMSSettingsPage() {
             type="button"
             onClick={() => handleSave()}
             disabled={saving || loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-500 px-6 py-3 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-500 px-4 py-3 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 sm:w-auto sm:px-6"
           >
             <Save className="h-4 w-4 stroke-[2.5]" />
             <span>{saving ? "Kaydediliyor..." : "Ayarları Kaydet"}</span>
@@ -198,7 +198,7 @@ export default function CMSSettingsPage() {
         <form onSubmit={handleSave} className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* LOGO MANAGEMENT CARD */}
-            <div className="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl backdrop-blur-md space-y-4">
+            <div className="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md space-y-4 sm:p-6">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <ImageIcon className="h-4 w-4 text-amber-400" />
                 Kurumsal Logo Yönetimi
@@ -207,7 +207,7 @@ export default function CMSSettingsPage() {
                 Header ve Footer’da yayınlanacak yüksek çözünürlüklü şeffaf (PNG/SVG) logo.
               </p>
 
-              <div className="rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950 p-6 text-center hover:border-amber-500/60 transition-all group">
+              <div className="group rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-950 p-3 text-center transition-all hover:border-amber-500/60 sm:p-6">
                 <div className="mx-auto flex h-28 w-full items-center justify-center p-3 bg-slate-900/50 rounded-xl border border-slate-800">
                   <img
                     src={logoUrl}
@@ -232,7 +232,7 @@ export default function CMSSettingsPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingLogo}
-                  className="mt-3 inline-flex items-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-100 hover:bg-slate-700 hover:text-white border border-slate-700/60 shadow-sm transition-all cursor-pointer"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/60 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-100 shadow-sm transition-all hover:bg-slate-700 hover:text-white sm:w-auto"
                 >
                   <Upload className="h-3.5 w-3.5 text-amber-400" />
                   <span>{uploadingLogo ? "Yükleniyor..." : "Yeni Logo Yükle"}</span>
@@ -251,7 +251,7 @@ export default function CMSSettingsPage() {
             </div>
 
             {/* GENERAL SETTINGS CARD */}
-            <div className="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl backdrop-blur-md space-y-5">
+            <div className="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md space-y-5 sm:p-6">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Globe className="h-4 w-4 text-amber-400" />
                 Genel Firma & İletişim Bilgileri
@@ -311,11 +311,11 @@ export default function CMSSettingsPage() {
           </div>
 
           {/* BOTTOM MAIN SAVE BUTTON */}
-          <div className="flex items-center justify-end border-t border-slate-800 pt-5">
+          <div className="flex items-stretch justify-end border-t border-slate-800 pt-5 sm:items-center">
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-500 px-8 py-3.5 text-xs font-black text-slate-950 shadow-xl shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-500 px-4 py-3.5 text-xs font-black text-slate-950 shadow-xl shadow-amber-500/20 transition-all hover:scale-105 active:scale-95 disabled:opacity-50 sm:w-auto sm:px-8"
             >
               <Save className="h-4 w-4 stroke-[2.5]" />
               <span>{saving ? "Değişiklikler Kaydediliyor..." : "Tüm Ayarları Kaydet"}</span>
