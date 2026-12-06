@@ -78,7 +78,10 @@ export const VercelCmsPage: React.FC = () => {
             sortOrder: 0,
           }),
         });
-        if (!res.ok) throw new Error("Güncelleme başarısız.");
+        if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Güncelleme başarısız.");
+      }
         const json = await res.json();
         setContents((prev) => prev.map((item) => (item.id === savedEntry.id ? { ...item, ...savedEntry } : item)));
         showFeedback(`"${savedEntry.title}" güncellendi.`);
@@ -100,7 +103,10 @@ export const VercelCmsPage: React.FC = () => {
           sortOrder: 0,
         }),
       });
-      if (!res.ok) throw new Error("Ekleme başarısız.");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Ekleme başarısız.");
+      }
       const json = await res.json();
       const created = json?.content;
       if (created) {
@@ -117,7 +123,7 @@ export const VercelCmsPage: React.FC = () => {
       return true;
     } catch (error) {
       console.error(error);
-      showFeedback("İçerik kaydedilirken hata oluştu.");
+      showFeedback(error instanceof Error ? error.message : "İçerik kaydedilirken hata oluştu.");
       return false;
     }
   };

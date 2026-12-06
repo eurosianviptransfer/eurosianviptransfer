@@ -18,6 +18,15 @@ export default function FiyatlandirmaPage() {
   const [routes, setRoutes] = useState<RoutePricing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    regionName: "",
+    km: "",
+    basePriceSmall: "",
+    basePriceLarge: "",
+  });
 
   useEffect(() => {
     fetch("/api/pricing-rules")
@@ -43,6 +52,59 @@ export default function FiyatlandirmaPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  function openCreate() {
+    setEditingId(null);
+    setForm({ regionName: "", km: "", basePriceSmall: "", basePriceLarge: "" });
+    setShowCreate(true);
+  }
+
+  function openEdit(route: RoutePricing) {
+    setEditingId(route.id);
+    setForm({
+      regionName: route.destination,
+      km: String(route.distanceKm),
+      basePriceSmall: String(route.vitoPriceEur),
+      basePriceLarge: String(route.sprinterPriceEur),
+    });
+    setShowCreate(true);
+  }
+
+  async function saveRoute(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
+
+    try {
+      const payload = {
+        regionName: form.regionName.trim(),
+        km: Number(form.km),
+        basePriceSmall: Number(form.basePriceSmall),
+        basePriceLarge: Number(form.basePriceLarge),
+        waitingFreeMinutes: 60,
+      };
+
+      if (!payload.regionName || !payload.km || !payload.basePriceSmall || !payload.basePriceLarge) {
+        throw new Error("Bölge, km ve fiyat alanları zorunludur.");
+      }
+
+      const response = await fetch(editingId ? `/api/pricing-rules/${editingId}` : "/api/pricing-rules", {
+        method: editingId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Tarife kaydedilemedi.");
+
+      setShowCreate(false);
+      setEditingId(null);
+      window.location.reload();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function deactivateRoute(id: string) {
     if (!window.confirm("Bu fiyat tarifesi pasife alınsın mı?")) return;
     const response = await fetch(`/api/pricing-rules/${id}`, { method: "DELETE" });
@@ -63,9 +125,9 @@ export default function FiyatlandirmaPage() {
           </p>
         </div>
 
-        <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-bold text-slate-300 opacity-70 sm:w-auto">
+        <button type="button" onClick={openCreate} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 sm:w-auto">
           <Plus className="h-4 w-4 stroke-[3]" />
-          <span>Yeni Tarife API ile</span>
+          <span>Yeni Tarife Ekle</span>
         </button>
       </div>
 

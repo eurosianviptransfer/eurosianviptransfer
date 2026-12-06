@@ -24,6 +24,11 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
   if (!body) return NextResponse.json({ error: "Eksik veri." }, { status: 400 });
 
   try {
+    const requestedUserId = (session.user as any).id as string | undefined;
+    const existingUser = requestedUserId
+      ? await prisma.user.findUnique({ where: { id: requestedUserId }, select: { id: true } }).catch(() => null)
+      : null;
+
     const updated = await prisma.contentEntry.update({ where: { id }, data: {
       title: body.title ?? undefined,
       body: body.body ?? undefined,
@@ -33,7 +38,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
       type: body.type ?? undefined,
       published: typeof body.published === 'boolean' ? body.published : undefined,
       sortOrder: typeof body.sortOrder === 'number' ? body.sortOrder : undefined,
-      updatedById: (session.user as any).id || undefined,
+      updatedById: existingUser?.id ?? undefined,
     }});
     return NextResponse.json({ content: updated });
   } catch (err: any) {

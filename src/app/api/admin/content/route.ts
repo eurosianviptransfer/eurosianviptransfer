@@ -26,6 +26,11 @@ export async function POST(req: NextRequest) {
   if (!body || !body.key) return NextResponse.json({ error: "Eksik içerik verisi (key gerekli)." }, { status: 400 });
 
   try {
+    const requestedUserId = (session.user as any).id as string | undefined;
+    const existingUser = requestedUserId
+      ? await prisma.user.findUnique({ where: { id: requestedUserId }, select: { id: true } }).catch(() => null)
+      : null;
+
     const created = await prisma.contentEntry.create({
       data: {
         key: body.key,
@@ -37,7 +42,7 @@ export async function POST(req: NextRequest) {
         slug: body.slug || null,
         published: !!body.published,
         sortOrder: typeof body.sortOrder === "number" ? body.sortOrder : 0,
-        updatedById: (session.user as any).id || null,
+        updatedById: existingUser?.id ?? null,
       },
     });
     return NextResponse.json({ content: created }, { status: 201 });
