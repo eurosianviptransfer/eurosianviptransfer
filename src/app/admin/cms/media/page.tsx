@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Image as ImageIcon, Upload, Search, Trash2, Copy, Check } from "lucide-react";
 import { CmsNav } from "@/components/admin/cms/CmsNav";
+import { uploadFile } from "@/components/admin/cms/MediaUploader";
 
 interface MediaItem {
   id: string;
@@ -17,6 +18,8 @@ export default function CMSMediaPage() {
   const [items, setItems] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     fetch("/api/admin/media")
@@ -35,6 +38,39 @@ export default function CMSMediaPage() {
       .catch((err) => setError((err as Error).message))
       .finally(() => setLoading(false));
   }, []);
+
+  async function handleFiles(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    setError(null);
+
+    try {
+      for (const file of Array.from(files)) {
+        const uploaded = await uploadFile(file);
+        const registerRes = await fetch("/api/media", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(uploaded),
+        });
+        const registered = await registerRes.json();
+        if (!registerRes.ok) throw new Error(registered.error || "Medya kaydedilemedi.");
+
+        const media = registered.media;
+        setItems((current) => [{
+          id: media.id,
+          name: media.filename,
+          url: media.url,
+          size: typeof media.size === "number" ? `${(media.size / 1024 / 1024).toFixed(1)} MB` : "—",
+          createdAt: new Date(media.createdAt).toLocaleDateString("tr-TR"),
+        }, ...current]);
+      }
+    } catch (err) {
+      setError((err as Error).message || "Dosya yüklenemedi.");
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
 
   async function deleteMedia(id: string) {
     if (!window.confirm("Bu medya dosyasını silmek istiyor musunuz?")) return;
@@ -69,9 +105,10 @@ export default function CMSMediaPage() {
             </p>
           </div>
 
-          <button disabled className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-700 px-4 py-2.5 text-xs font-black text-slate-300 opacity-70 sm:w-auto">
+          <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" multiple className="hidden" onChange={(event) => handleFiles(event.target.files)} />
+          <button type="button" disabled={uploading} onClick={() => fileInputRef.current?.click()} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 px-4 py-2.5 text-xs font-black text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
             <Upload className="h-4 w-4 stroke-[2.5]" />
-            <span>Yeni Dosya Yükle</span>
+            <span>{uploading ? "Yükleniyor..." : "Yeni Dosya Yükle"}</span>
           </button>
         </div>
 

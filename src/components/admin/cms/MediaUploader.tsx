@@ -6,7 +6,7 @@ import { IconUpload } from "./icons";
 
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp", "image/svg+xml"];
 
-async function uploadFile(file: File): Promise<{ url: string; filename: string; mime: string; size: number }> {
+export async function uploadFile(file: File): Promise<{ url: string; filename: string; mime: string; size: number }> {
   const targetRes = await fetch("/api/uploads/media", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
