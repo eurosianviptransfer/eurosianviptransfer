@@ -28,14 +28,26 @@ export async function POST(req: NextRequest) {
   }
 
   const locale = body.locale || null;
-  const userId = (session.user as any).id || null;
+  const requestedUserId = (session.user as any).id as string | undefined;
+  const existingUser = requestedUserId
+    ? await prisma.user.findUnique({ where: { id: requestedUserId }, select: { id: true } }).catch(() => null)
+    : null;
+  const userId = existingUser?.id ?? null;
 
   try {
-    const setting = await prisma.siteSetting.upsert({
-      where: { key_locale: { key: body.key, locale } },
-      update: { value: body.value, updatedById: userId },
-      create: { key: body.key, locale, value: body.value, updatedById: userId },
+    const existing = await prisma.siteSetting.findFirst({
+      where: { key: body.key, locale },
     });
+
+    const setting = existing
+      ? await prisma.siteSetting.update({
+          where: { id: existing.id },
+          data: { value: body.value, updatedById: userId },
+        })
+      : await prisma.siteSetting.create({
+          data: { key: body.key, locale, value: body.value, updatedById: userId },
+        });
+
     return NextResponse.json({ setting }, { status: 201 });
   } catch (err) {
     console.error("Upsert setting error:", err);
