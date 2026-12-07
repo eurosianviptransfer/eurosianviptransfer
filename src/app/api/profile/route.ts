@@ -1,23 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import type { Session } from "next-auth";
 import { authOptions } from "@/lib/auth/config";
 import { prisma } from "@/lib/db";
 import { compare, hash } from "bcryptjs";
 import { normalizeProfileUpdate } from "@/lib/profile";
+import { uploadBufferToStorage } from "@/lib/providers/storage/media";
 
-function getSessionUserId(session: unknown): string | undefined {
-  if (!session || typeof session !== "object") return undefined;
-
-  const safeSession = session as { user?: unknown };
-  const user = safeSession.user;
-  if (!user || typeof user !== "object") return undefined;
-
-  const safeUser = user as { id?: unknown };
-  const userId = safeUser.id;
-
-  if (typeof userId === "string") return userId;
-  if (typeof userId === "number") return String(userId);
-  return undefined;
+// Oturumdan kullanıcı kimliğini güvenli bir şekilde alır.
+function getSessionUserId(session: Session | null): string | undefined {
+  return session?.user?.id;
 }
 
 function isImageDataUrl(value: string) {
@@ -26,10 +18,9 @@ function isImageDataUrl(value: string) {
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  const sessionUserId = getSessionUserId(session);
-  if (!sessionUserId) return NextResponse.json({ error: "Oturum gerekli." }, { status: 401 });
+  const userId = getSessionUserId(session);
+  if (!userId) return NextResponse.json({ error: "Oturum gerekli." }, { status: 401 });
 
-  const userId = sessionUserId;
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: {
@@ -53,10 +44,9 @@ export async function GET() {
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  const sessionUserId = getSessionUserId(session);
-  if (!sessionUserId) return NextResponse.json({ error: "Oturum gerekli." }, { status: 401 });
+  const userId = getSessionUserId(session);
+  if (!userId) return NextResponse.json({ error: "Oturum gerekli." }, { status: 401 });
 
-  const userId = sessionUserId;
   const body = await req.json().catch(() => ({}));
   const normalized = normalizeProfileUpdate(body as Record<string, unknown>);
 
@@ -99,10 +89,13 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Profil resmi boş olamaz." }, { status: 400 });
     }
 
-    const safeName = `${userId}-${Date.now()}.png`;
-    const filePath = `${process.cwd()}/public/uploads/profiles/${safeName}`;
-    await import("fs/promises").then(({ mkdir, writeFile }) => mkdir(`${process.cwd()}/public/uploads/profiles`, { recursive: true }).then(() => writeFile(filePath, buffer)));
-    updateData.profileImageUrl = `/uploads/profiles/${safeName}`;
+    try {
+      const contentType = normalized.profileImageData.match(/^data:(image\/\w+);base64,/)?.[1] || "image/png";
+      const publicUrl = await uploadBufferToStorage(buffer, contentType, `profiles/${userId}`);
+      updateData.profileImageUrl = publicUrl;
+    } catch (err) {
+      return NextResponse.json({ error: (err as Error).message || "Profil resmi yüklenemedi." }, { status: 500 });
+    }
   }
 
   delete updateData.currentPassword;

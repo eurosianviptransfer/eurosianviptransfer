@@ -1,9 +1,41 @@
 import type { Metadata } from "next";
 import { SeoCollection, SeoCards } from "@/components/seo/SeoCollection";
 import { allSeoKeywords } from "@/lib/seo-keywords";
-import { seoAirports, seoLocales, type SeoLocale } from "@/lib/site-content";
-import { languageAlternates, localizedCopy, localeOpenGraph, SITE_NAME } from "@/lib/seo";
+import { seoLocales, type SeoLocale } from "@/lib/site-content";
+import { languageAlternates, localizedCopy, SITE_NAME } from "@/lib/seo";
+import { getPageContent, getSeoAirports } from "@/lib/cms/read";
+import { getMessages } from "@/lib/i18n";
 
-export function generateStaticParams() { return seoLocales.map(lang => ({ lang })); }
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { const { lang } = await params; const locale = seoLocales.includes(lang as SeoLocale) ? lang as SeoLocale : "en"; return { title: `Airport VIP Transfer Turkey | ${SITE_NAME}`, description: "Airport VIP transfer from Istanbul, Antalya, Bodrum, Dalaman, Izmir, Ankara, Cappadocia and all major Turkey airports.", keywords: allSeoKeywords.filter(key => key.includes("airport") || key.includes("havalimani")), alternates: { canonical: `/${locale}/havalimani-transferi`, languages: languageAlternates("havalimani-transferi") }, openGraph: { title: `Airport VIP Transfer Turkey | ${SITE_NAME}`, description: "Nationwide airport chauffeur service in Turkey.", locale: localeOpenGraph[locale], type: "website" } }; }
-export default async function AirportsPage({ params }: { params: Promise<{ lang: string }> }) { const { lang } = await params; const locale = seoLocales.includes(lang as SeoLocale) ? lang as SeoLocale : "en"; return <SeoCollection locale={locale} breadcrumb={localizedCopy(locale).airports} title="Airport VIP Transfer Across Turkey" description="Private airport transfers from all major Turkish airports to hotels, resorts, clinics and city centres."><SeoCards locale={locale} hrefBase="havalimani-transferi" items={seoAirports.map(item => ({ slug: item.slug, title: `${item.city} Airport VIP Transfer`, description: item.description, meta: `${item.name} · ${item.code}` }))} /></SeoCollection>; }
+export function generateStaticParams() {
+  return seoLocales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params: { lang } }: { params: { lang: SeoLocale } }): Promise<Metadata> {
+  const copy = await getMessages(lang);
+  const pageContent = await getPageContent("page_havalimani-transferi", lang);
+
+  const title = pageContent?.title || copy.airportTransfer;
+  const description = pageContent?.body || "Türkiye'nin tüm büyük havalimanlarından otellere, tatil beldelerine, kliniklere ve şehir merkezlerine özel VIP transfer.";
+
+  return {
+    title: `${title} | ${SITE_NAME}`,
+    description,
+    keywords: allSeoKeywords.filter((key) => key.includes("airport") || key.includes("havalimani")),
+    alternates: { canonical: `/${lang}/havalimani-transferi`, languages: languageAlternates("havalimani-transferi") },
+  };
+}
+
+export default async function AirportsPage({ params: { lang } }: { params: { lang: SeoLocale } }) {
+  const airports = await getSeoAirports(lang);
+  const pageContent = await getPageContent("page_havalimani-transferi", lang);
+  const copy = await getMessages(lang);
+
+  const title = pageContent?.title || copy.airportTransfer;
+  const description = pageContent?.body || "Türkiye'nin tüm büyük havalimanlarından otellere, tatil beldelerine, kliniklere ve şehir merkezlerine özel VIP transfer.";
+
+  return (
+    <SeoCollection locale={lang} breadcrumb={localizedCopy(lang).airports} title={title} description={description}>
+      <SeoCards locale={lang} hrefBase="havalimani-transferi" items={airports.map((item) => ({ slug: item.slug, title: item.name, description: item.description, meta: `${item.city} · ${item.code}` }))} />
+    </SCollection>
+  );
+}

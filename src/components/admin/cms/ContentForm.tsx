@@ -16,8 +16,9 @@ type ContentEntry = {
   sortOrder: number;
 };
 
-export function ContentForm({ initial }: { initial?: ContentEntry }) {
+export function ContentForm({ initial, returnPath }: { initial?: ContentEntry; returnPath?: string }) {
   const router = useRouter();
+  const targetPath = returnPath ?? "/admin/cms/content";
   const isEdit = Boolean(initial);
   const [key, setKey] = useState(initial?.key ?? "");
   const [locale, setLocale] = useState(initial?.locale ?? "tr");
@@ -49,7 +50,7 @@ export function ContentForm({ initial }: { initial?: ContentEntry }) {
         setError(data.error || "Kaydedilemedi.");
         return;
       }
-      router.push("/admin/content");
+      router.push(targetPath);
       router.refresh();
     } finally {
       setSaving(false);
@@ -131,7 +132,7 @@ export function ContentForm({ initial }: { initial?: ContentEntry }) {
         <button className="ev-btn" onClick={submit} disabled={saving}>
           {saving ? "Kaydediliyor…" : isEdit ? "Değişiklikleri Kaydet" : "İçeriği Oluştur"}
         </button>
-        <button className="ev-btn ev-btn--ghost" onClick={() => router.push("/admin/content")} disabled={saving}>
+        <button className="ev-btn ev-btn--ghost" onClick={() => router.push(targetPath)} disabled={saving}>
           İptal
         </button>
       </div>

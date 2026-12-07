@@ -3,8 +3,7 @@ import { prisma } from "@/lib/db";
 import { generateOtp, normalizePhone } from "@/lib/auth/otp";
 import { getOtpStore } from "@/lib/auth/otp-store";
 import { enqueueWhatsAppMessage } from "@/lib/queue/queues";
-
-const requests = new Map<string, { count: number; resetAt: number }>();
+import { otpRequestLimiter } from "@/lib/auth/rate-limiter";
 
 /**
  * POST /api/auth/otp/request
@@ -20,12 +19,10 @@ export async function POST(req: NextRequest) {
   if (!body || typeof body.phone !== "string" || !body.phone.trim()) return NextResponse.json({ error: "phone gerekli." }, { status: 400 });
 
   const phone = normalizePhone(body.phone);
-  const now = Date.now();
-  const current = requests.get(phone);
-  if (current && current.resetAt > now && current.count >= 3) {
+  if (await otpRequestLimiter.isLimited(phone)) {
     return NextResponse.json({ error: "Çok fazla kod isteği. Lütfen daha sonra tekrar deneyin." }, { status: 429 });
   }
-  requests.set(phone, current && current.resetAt > now ? { count: current.count + 1, resetAt: current.resetAt } : { count: 1, resetAt: now + 60_000 });
+
   const user = await prisma.user.findUnique({ where: { phone } });
 
   let devCode: string | undefined;

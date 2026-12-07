@@ -85,12 +85,23 @@ export default function FiloPage() {
       )}
 
       {loading ? (
-        <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-12 text-center text-slate-400">
           <RefreshCw className="h-8 w-8 animate-spin text-amber-400" />
           <span>Filo verileri yükleniyor...</span>
         </div>
       ) : (
-        <FleetManagement vehicles={vehicles} drivers={drivers} greeters={greeters} />
+        <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl backdrop-blur-md">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-black text-white">Filo görünümü</h2>
+              <p className="text-sm text-slate-400">Sürücü atamaları, araç durumu ve karşılamacı rotaları tek ekranda.</p>
+            </div>
+            <div className="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
+              {vehicles.length} araç • {drivers.length} sürücü • {greeters.length} greeter
+            </div>
+          </div>
+          <FleetManagement vehicles={vehicles} drivers={drivers} greeters={greeters} />
+        </div>
       )}
     </div>
   );

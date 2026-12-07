@@ -56,14 +56,14 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
 
   if (isLoginPage) {
     return (
-      <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans antialiased m-0 p-0 flex flex-col justify-start">
+      <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(245,158,11,0.12),_transparent_30%),linear-gradient(180deg,_#020617,_#030712)] text-zinc-100 font-sans antialiased m-0 p-0 flex flex-col justify-start">
         {children}
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#070b15] text-amber-400 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 flex relative">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(245,158,11,0.12),_transparent_24%),linear-gradient(180deg,_#020617_0%,_#030712_100%)] text-amber-400 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 flex relative">
       {/* VERTICAL LEFT SIDEBAR */}
       <VercelSidebar
         onOpenCommandK={() => setCommandKOpen(true)}
@@ -82,7 +82,7 @@ export const VercelAdminLayout: React.FC<{ children: React.ReactNode }> = ({ chi
         />
 
         {/* MAIN PAGE BODY */}
-        <main className="flex-1 p-3 sm:p-5 lg:p-6 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-6">
           <div className="mx-auto max-w-7xl space-y-6">
             {children}
           </div>

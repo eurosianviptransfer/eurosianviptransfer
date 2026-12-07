@@ -13,10 +13,12 @@ import type { NextRequest } from "next/server";
  * edilir, ağır bir DB sorgusu yapılmaz — asıl yetki doğrulaması server component'lerde
  * (getServerSession) tekrar yapılıyor.
  */
-const ROLE_BY_PREFIX: Record<string, { role: string; loginPath: string }> = {
-  "/admin": { role: "ADMIN", loginPath: "/admin/giris" },
-  "/sofor": { role: "DRIVER", loginPath: "/sofor/giris" },
-  "/karsilamaci": { role: "GREETER", loginPath: "/karsilamaci/giris" },
+import { ADMIN_ROLES, STAFF_ROLES } from "./lib/auth/roles";
+
+const ROLE_BY_PREFIX: Record<string, { roles: readonly string[]; loginPath: string }> = {
+  "/admin": { roles: ADMIN_ROLES as readonly string[], loginPath: "/admin/giris" },
+  "/sofor": { roles: ["DRIVER"], loginPath: "/sofor/giris" },
+  "/karsilamaci": { roles: ["GREETER"], loginPath: "/karsilamaci/giris" },
 };
 
 export async function proxy(req: NextRequest) {
@@ -24,11 +26,11 @@ export async function proxy(req: NextRequest) {
   const prefix = Object.keys(ROLE_BY_PREFIX).find((p) => pathname.startsWith(p));
   if (!prefix) return NextResponse.next();
 
-  const { role, loginPath } = ROLE_BY_PREFIX[prefix];
+  const { roles, loginPath } = ROLE_BY_PREFIX[prefix];
   if (pathname === loginPath) return NextResponse.next(); // giriş sayfasının kendisi korumasız
 
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-  if (!token || token.role !== role) {
+  if (!token || !token.role || !roles.includes(token.role)) {
     const signInUrl = new URL(loginPath, req.url);
     signInUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(signInUrl);

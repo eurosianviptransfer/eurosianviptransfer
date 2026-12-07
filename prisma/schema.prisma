@@ -12,7 +12,10 @@ datasource db {
 }
 
 enum Role {
+  SUPER_ADMIN
   ADMIN
+  DISPATCHER
+  CONTENT_MANAGER
   DRIVER
   GREETER
 }
@@ -31,6 +34,12 @@ enum BookingStatus {
   DROPPED_OFF
   COMPLETED
   CANCELLED
+}
+
+enum Currency {
+  EUR
+  USD
+  TRY
 }
 
 enum PaymentMethod {
@@ -231,9 +240,9 @@ model AssetAuditLog {
 model PricingRule {
   id                 String   @id @default(cuid())
   regionName         String
-  km                 Float
-  basePriceSmall     Float
-  basePriceLarge     Float
+  km                 Decimal  @db.Decimal(10,2)
+  basePriceSmall     Decimal  @db.Decimal(10,2)
+  basePriceLarge     Decimal  @db.Decimal(10,2)
   waitingFreeMinutes Int      @default(60)
   active             Boolean  @default(true)
   updatedAt          DateTime @updatedAt
@@ -241,11 +250,11 @@ model PricingRule {
 
 // Bölüm 3 — şoför/karşılamacı hakediş kuralları (araç tipi bazlı öneri, admin override edebilir).
 model PayoutRule {
-  id                  String      @id @default(cuid())
+  id                  String       @id @default(cuid())
   vehicleSize         VehicleSize
-  suggestedDriverFee  Float
-  suggestedGreeterFee Float?
-  active              Boolean     @default(true)
+  suggestedDriverFee  Decimal      @db.Decimal(10,2)
+  suggestedGreeterFee Decimal?     @db.Decimal(10,2)
+  active              Boolean      @default(true)
 }
 
 model Booking {
@@ -265,7 +274,7 @@ model Booking {
   destinationLat  Float?
   destinationLng  Float?
   regionName      String? // eşleşen PricingRule bölgesi (varsa)
-  km              Float?
+  km              Decimal? @db.Decimal(10,2)
 
   flightNumber       String?
   scheduledAt        DateTime
@@ -278,8 +287,8 @@ model Booking {
   needsWheelchair Boolean     @default(false)
   hasReturnLeg    Boolean     @default(false)
 
-  price                    Float
-  currency                 String        @default("EUR")
+  price                    Decimal       @db.Decimal(10,2)
+  currency                 Currency      @default(EUR)
   paymentMethod            PaymentMethod
   paymentStatus            PaymentStatus @default(UNPAID)
   paymentProviderReference String?
@@ -297,8 +306,8 @@ model Booking {
   greeterId String?
   greeter   User?    @relation("GreeterBookings", fields: [greeterId], references: [id])
 
-  driverFee  Float?
-  greeterFee Float?
+  driverFee  Decimal? @db.Decimal(10,2)
+  greeterFee Decimal? @db.Decimal(10,2)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -335,8 +344,8 @@ model PaymentAttempt {
   providerReference String?       @unique
   checkoutUrl       String?
   status            PaymentStatus @default(PENDING)
-  amount            Float
-  currency          String
+  amount            Decimal       @db.Decimal(10,2)
+  currency          Currency
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
@@ -360,7 +369,7 @@ model Payout {
   booking     Booking   @relation(fields: [bookingId], references: [id])
   userId      String
   user        User      @relation(fields: [userId], references: [id])
-  amount      Float
+  amount      Decimal   @db.Decimal(10,2)
   periodStart DateTime
   periodEnd   DateTime
   paidAt      DateTime?

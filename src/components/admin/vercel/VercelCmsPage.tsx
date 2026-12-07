@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import {
   FileText,
@@ -326,13 +327,13 @@ export const VercelCmsPage: React.FC = () => {
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       <div className="flex items-center justify-end gap-1">
-                        <button
-                          onClick={() => handleOpenEdit(item)}
+                        <Link
+                          href={`/admin/cms/content/${item.id}`}
                           className="inline-flex items-center gap-1 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2 py-1 text-[10px] font-semibold text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 hover:text-blue-600 dark:hover:text-white transition-colors"
                         >
                           <Edit className="h-3 w-3 text-zinc-500" />
                           <span>Düzenle</span>
-                        </button>
+                        </Link>
                         <button
                           onClick={() => handleDelete(item.id)}
                           className="inline-flex items-center gap-1 rounded border border-rose-200 dark:border-rose-900/30 bg-rose-50 dark:bg-rose-950/20 px-2 py-1 text-[10px] font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors"
@@ -384,12 +385,12 @@ export const VercelCmsPage: React.FC = () => {
               <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
                 <span className="truncate max-w-[120px]">key: {item.key}</span>
                 <div className="flex items-center gap-1">
-                  <button
-                    onClick={() => handleOpenEdit(item)}
+                  <Link
+                    href={`/admin/cms/content/${item.id}`}
                     className="p-1 rounded text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                   >
                     <Edit className="h-3 w-3" />
-                  </button>
+                  </Link>
                   <button
                     onClick={() => handleDelete(item.id)}
                     className="p-1 rounded text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"

@@ -112,6 +112,13 @@ body {
 }
 
 a { color: inherit; }
+
+:root[data-theme="light"] .text-white,
+:root[data-theme="light"] .text-slate-200,
+:root[data-theme="light"] .text-slate-300,
+:root[data-theme="light"] .text-slate-400 {
+  color: #0f172a !important;
+}
 button, input, select { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
   outline: 3px solid rgba(227, 170, 85, 0.55);
@@ -126,6 +133,36 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* ---------- Ortak bileşen sınıfları ---------- */
+
+@media (max-width: 767px) {
+  .container-fluid {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .admin-hero {
+    padding: 1.15rem;
+  }
+
+  .admin-title {
+    font-size: 1.3rem;
+  }
+
+  .admin-stat-value {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
 
 .container-fluid {
   width: 100%;
@@ -363,6 +400,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 1rem;
   padding: 0.9rem;
   background: rgba(255, 255, 255, 0.04);
+  min-height: 100%;
 }
 
 .admin-progress {

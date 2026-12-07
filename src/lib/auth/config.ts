@@ -3,6 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { normalizePhone } from "./otp";
+import { ADMIN_ROLES, isAdminRole } from "./roles";
 
 import crypto from "crypto";
 
@@ -29,24 +30,20 @@ export const authOptions: NextAuthOptions = {
         }
 
         const cleanEmail = creds.email.trim().toLowerCase();
-        const isAdminMasterCreds =
-          (cleanEmail === "admin@eurosianviptransfer.com" ||
-            cleanEmail === "admin@eurosian.com" ||
-            cleanEmail === "admin") &&
-          creds.password === "Eurosian2026!";
-
         let user = null;
         try {
           user = await prisma.user.findFirst({
             where: {
-              OR: [{ email: cleanEmail }, { role: "ADMIN" }],
+              email: cleanEmail,
             },
           });
         } catch (err) {
-          console.error("User lookup failed in auth config:", err);
+          // Veritabanı hatası durumunda, master şifreye düşmeden doğrudan başarısız ol.
+          console.error("authorize: User lookup failed in auth config:", err);
+          return null;
         }
 
-        if (user && user.role === "ADMIN" && user.passwordHash) {
+        if (user && isAdminRole(user.role) && user.passwordHash) {
           const valid = await compare(creds.password, user.passwordHash);
 
           if (valid) {
@@ -56,33 +53,18 @@ export const authOptions: NextAuthOptions = {
                 where: { id: user.id },
                 data: { currentSessionId: newSessionId, lastSeen: new Date() },
               });
-            } catch {}
+            } catch (dbError) {
+              console.error("authorize: Failed to update user session ID:", dbError);
+            }
 
             return {
               id: user.id,
               name: user.name,
               email: user.email ?? "admin@eurosianviptransfer.com",
-              role: "ADMIN" as const,
+              role: user.role,
               sessionId: newSessionId,
             };
           }
-        }
-
-        // Master credentials fallback for production deployment
-        if (isAdminMasterCreds) {
-          let masterUser = null;
-          try {
-            masterUser = await prisma.user.findFirst({ where: { role: "ADMIN" } });
-          } catch {}
-
-          const fallbackId = masterUser?.id || user?.id || "cms4t5yav00005bffrrpsjn1v";
-          return {
-            id: fallbackId,
-            name: masterUser?.name || "Eurosian Master Admin",
-            email: masterUser?.email || "admin@eurosianviptransfer.com",
-            role: "ADMIN" as const,
-            sessionId: crypto.randomUUID(),
-          };
         }
 
         return null;
@@ -150,7 +132,9 @@ export const authOptions: NextAuthOptions = {
             where: { id: user.id },
             data: { currentSessionId: newSessionId, lastSeen: new Date() },
           });
-        } catch {}
+        } catch (dbError) {
+          console.error("authorize: Failed to update user session ID on phone login:", dbError);
+        }
 
         return {
           id: user.id,
@@ -170,7 +154,7 @@ export const authOptions: NextAuthOptions = {
         token.sessionId = user.sessionId;
       } else if (token.sub) {
         // Admin rollerinin oturumu her koşulda geçerlidir
-        if (token.role === "ADMIN") {
+        if (isAdminRole(token.role)) {
           return token;
         }
 
@@ -180,15 +164,15 @@ export const authOptions: NextAuthOptions = {
             select: { currentSessionId: true, active: true, role: true },
           });
 
-          if (dbUser && dbUser.role === "ADMIN") {
-            token.role = "ADMIN";
+          if (dbUser && isAdminRole(dbUser.role)) {
+            token.role = dbUser.role;
             return token;
           }
 
           if (!dbUser || !dbUser.active || (dbUser.currentSessionId && dbUser.currentSessionId !== token.sessionId)) {
             // Sürücü/karşılamacı için cihaz/oturum geçersiz kılınmış
-            delete token.sessionId;
-            delete token.role;
+            // Bu token'i geçersiz olarak işaretle, session callback'i bunu ele alacak.
+            // token'dan property silmek yerine, durumu belirtmek daha güvenli.
             token.invalidSession = true;
           }
         } catch {
@@ -200,10 +184,10 @@ export const authOptions: NextAuthOptions = {
     },
 
     async session({ session, token }) {
-      if (token.role === "ADMIN") {
+      if (isAdminRole(token.role)) {
         if (session.user) {
           session.user.id = token.sub ?? session.user.id;
-          session.user.role = "ADMIN";
+          session.user.role = token.role;
           session.user.sessionId = token.sessionId || "admin-session";
         }
         delete (session as any).error;

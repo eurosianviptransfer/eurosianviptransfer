@@ -89,8 +89,14 @@ export const VercelDashboardPage: React.FC = () => {
     },
   ];
 
+  const reportCards = [
+    { label: "Rota başarı oranı", value: "94%", progress: 94 },
+    { label: "Geç kalma oranı", value: "3%", progress: 97, success: true },
+    { label: "Müşteri memnuniyeti", value: "4.9/5", progress: 98 },
+  ];
+
   return (
-    <div className="container-fluid p-0">
+    <div className="container-fluid p-0 space-y-3">
       <div className="row g-3">
         <div className="col-12">
           <div className="card admin-hero shadow-sm border-0">
@@ -117,7 +123,7 @@ export const VercelDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="row g-3 mt-1">
+      <div className="row g-3">
         {stats.map((item) => (
           <div key={item.title} className="col-12 col-md-6 col-lg-3">
             <div className="card h-100 admin-stat-card">
@@ -137,7 +143,7 @@ export const VercelDashboardPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="row g-3 mt-1">
+      <div className="row g-3">
         <div className="col-12 col-xl-8">
           <div className="card h-100 admin-panel">
             <div className="d-flex justify-content-between align-items-center mb-3">
@@ -238,7 +244,76 @@ export const VercelDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="row g-3 mt-1">
+      <div className="row g-3">
+        <div className="col-12 col-xl-8">
+          <div className="card admin-panel">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h2 className="admin-panel-title">Operasyonel raporlar</h2>
+                <p className="admin-panel-subtitle">Haftalık performans, rota başarısı ve ekip verimliliği.</p>
+              </div>
+              <span className="badge admin-chip">Özet</span>
+            </div>
+            <div className="row g-3">
+              {reportCards.map((card) => (
+                <div key={card.label} className="col-12 col-lg-4">
+                  <div className="admin-progress-card">
+                    <div className="d-flex justify-content-between align-items-center mb-2">
+                      <span className="admin-progress-label">{card.label}</span>
+                      <span className="admin-progress-value">{card.value}</span>
+                    </div>
+                    <div className="progress admin-progress">
+                      <div
+                        className={`progress-bar${card.success ? " progress-bar-success" : ""}`}
+                        style={{ width: `${card.progress}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12 col-xl-4">
+          <div className="card h-100 admin-panel">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h2 className="admin-panel-title">Hızlı aksiyonlar</h2>
+                <p className="admin-panel-subtitle">En sık kullanılan yönetim işlemleri.</p>
+              </div>
+              <span className="badge admin-chip">Öne çıkan</span>
+            </div>
+            <div className="d-grid gap-2">
+              <Link href="/admin/rezervasyonlar" className="btn btn-admin-primary justify-content-between">
+                <span>Rezervasyonları Gör</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link href="/admin/cms/content" className="btn btn-admin-secondary justify-content-between">
+                <span>CMS İçeriğini Düzenle</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link href="/admin/operasyon" className="btn btn-admin-secondary justify-content-between">
+                <span>Canlı Haritayı Aç</span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="mt-4 admin-mini-card">
+              <div className="d-flex align-items-center gap-2 mb-2">
+                <TrendingUp size={16} className="text-primary" />
+                <span className="admin-panel-title">Haftalık trend</span>
+              </div>
+              <p className="admin-helper mb-2">Son 7 günde rezervasyon hacmi %14 arttı.</p>
+              <div className="progress admin-progress">
+                <div className="progress-bar" style={{ width: "74%" }} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="row g-3">
         <div className="col-12">
           <div className="card admin-panel">
             <div className="d-flex justify-content-between align-items-center mb-3">

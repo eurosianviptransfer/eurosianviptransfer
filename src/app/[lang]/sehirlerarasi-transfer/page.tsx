@@ -1,9 +1,26 @@
-import type { Metadata } from "next";
-import { SeoCollection, SeoCards } from "@/components/seo/SeoCollection";
-import { intercityRoutes, seoLocales, type SeoLocale } from "@/lib/site-content";
-import { allSeoKeywords } from "@/lib/seo-keywords";
-import { localizedCopy, languageAlternates, SITE_NAME } from "@/lib/seo";
+import Link from "next/link";
+import { getIntercityRoutes } from "@/lib/cms/read";
+import { getMessages, type Locale } from "@/lib/i18n";
 
-export function generateStaticParams() { return seoLocales.map(lang => ({ lang })); }
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> { const { lang } = await params; return { title: `Intercity VIP Transfer Turkey | ${SITE_NAME}`, description: "High-comfort private intercity transfers between Istanbul, Bursa, Antalya, Fethiye, Bodrum, Marmaris, Izmir, Cesme and Cappadocia.", keywords: [...allSeoKeywords.filter(key => key.includes("to") || key.includes("transfer"))], alternates: { canonical: `/${lang}/sehirlerarasi-transfer`, languages: languageAlternates("sehirlerarasi-transfer") } }; }
-export default async function IntercityPage({ params }: { params: Promise<{ lang: string }> }) { const { lang } = await params; const locale = seoLocales.includes(lang as SeoLocale) ? lang as SeoLocale : "en"; return <SeoCollection locale={locale} breadcrumb={localizedCopy(locale).routes} title="Intercity VIP Transfers Across Turkey" description="Travel between Turkey's cities with a professional chauffeur, premium vehicle and door-to-door planning."><SeoCards locale={locale} hrefBase="sehirlerarasi-transfer" items={intercityRoutes.map(route => ({ slug: route.slug, title: `${route.from} to ${route.to} VIP Transfer`, description: route.description, meta: route.distance }))} /></SeoCollection>; }
+export const revalidate = 300; // 5 dakika
+
+export default async function SehirlerarasiTransferPage({ params: { lang } }: { params: { lang: Locale } }) {
+  const routes = await getIntercityRoutes(lang);
+  const copy = await getMessages(lang);
+
+  return (
+    <main className="ev-page">
+      <h1>{copy.intercityPageTitle}</h1>
+      <p>{copy.intercityPageDescription}</p>
+
+      <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {routes.map((route) => (
+          <Link href={`/${lang}/sehirlerarasi-transfer/${route.slug}`} key={route.slug} className="ev-button ev-button--outline">
+            {route.title}
+          </Link>
+        ))}
+        {routes.length === 0 && <p>{copy.intercityNoRoutes}</p>}
+      </div>
+    </main>
+  );
+}

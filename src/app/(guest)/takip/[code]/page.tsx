@@ -40,21 +40,42 @@ export default async function TakipPage({ params }: { params: Promise<{ code: st
   };
   const STAGE_LABEL = locale === "tr" ? TURKISH_STAGE : EN_STAGE;
 
-  const booking = await prisma.booking.findUnique({
-    where: { code },
-    select: {
-      code: true,
-      originAirport: true,
-      destinationText: true,
-      flightNumber: true,
-      scheduledAt: true,
-      price: true,
-      currency: true,
-      paymentStatus: true,
-      paymentMethod: true,
-      status: true,
-    },
-  });
+  let booking = null;
+  let bookingError: string | null = null;
+
+  try {
+    booking = await prisma.booking.findUnique({
+      where: { code },
+      select: {
+        code: true,
+        originAirport: true,
+        destinationText: true,
+        flightNumber: true,
+        scheduledAt: true,
+        price: true,
+        currency: true,
+        paymentStatus: true,
+        paymentMethod: true,
+        status: true,
+      },
+    });
+  } catch (error: any) {
+    console.error("Booking tracking database error:", error);
+    bookingError = error?.message ?? String(error);
+  }
+
+  if (bookingError) {
+    return (
+      <main className="ev-page">
+        <div className="ev-eyebrow">Eurosian VIP Transfer</div>
+        <h1 className="ev-h1">Rezervasyon durumunu görüntüleyemiyoruz</h1>
+        <div className="ev-card" style={{ marginTop: 12 }}>
+          <p className="ev-muted">Şu anda veritabanı bağlantısı sağlanamıyor. Lütfen birkaç dakika sonra tekrar deneyin.</p>
+        </div>
+      </main>
+    );
+  }
+
   if (!booking) return notFound();
   const airportName = airports.find((airport) => airport.code === booking.originAirport)?.code ?? booking.originAirport;
 

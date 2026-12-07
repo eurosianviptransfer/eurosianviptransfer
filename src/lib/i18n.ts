@@ -1,3 +1,5 @@
+import { getLocaleMessages } from "./cms/read";
+
 export const locales = ["tr", "en", "de", "ru", "ar", "zh", "ja", "nl", "ro", "uk", "sv", "no", "da", "es", "it", "pt", "fr", "ko", "th", "az", "el", "ka", "pl", "hy", "sr", "mk", "bs", "sq", "hi", "ur", "bn", "fa", "he", "bg", "cs", "hu", "sk", "hr"] as const;
 export type Locale = (typeof locales)[number];
 export const seoLocales = ["tr", "en", "de", "ru"] as const;
@@ -49,7 +51,7 @@ export const localeFlags: Record<Locale, string> = {
 
 export const rtlLocales: Locale[] = ["ar", "ur", "fa", "he"];
 
-export const messages = {
+const fallbackMessages = {
   tr: {
     navBook: "Rezervasyon yap",
     navTrack: "Rezervasyon takip",
@@ -306,4 +308,17 @@ export const messages = {
   },
 } as const;
 
-export type Messages = (typeof messages)[Locale];
+export type Messages = (typeof fallbackMessages)["tr"];
+
+/**
+ * Fetches UI messages for a given locale.
+ * It first tries to get them from the CMS. If that fails (e.g., not configured yet),
+ * it falls back to the hardcoded messages in this file.
+ */
+export async function getMessages(locale: Locale): Promise<Messages> {
+  const cmsMessages = await getLocaleMessages(locale);
+  const fallback = fallbackMessages[locale as keyof typeof fallbackMessages] || fallbackMessages.en;
+
+  // Merge CMS messages over the fallback to ensure all keys are present.
+  return { ...fallback, ...cmsMessages };
+}

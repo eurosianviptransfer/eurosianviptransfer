@@ -102,13 +102,13 @@ export const VercelSidebar: React.FC<SidebarProps> = ({
 
       {/* Pro Sidebar Container */}
       <aside
-        className={`fixed top-0 left-0 bottom-0 z-50 w-72 bg-[#0b0f19] border-r border-slate-800/80 text-slate-200 flex flex-col justify-between transition-transform duration-300 ease-out shadow-2xl lg:translate-x-0 ${
+        className={`fixed top-0 left-0 bottom-0 z-50 w-72 bg-[linear-gradient(180deg,_rgba(10,14,24,0.98),_rgba(5,8,16,0.96))] border-r border-slate-800/80 text-slate-200 flex flex-col justify-between transition-transform duration-300 ease-out shadow-[0_30px_90px_rgba(0,0,0,0.35)] lg:translate-x-0 ${
           isMobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
           {/* HEADER / BRANDING AREA */}
-          <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800/80 bg-[#080b13]">
+          <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800/80 bg-[rgba(8,11,19,0.95)]">
             <Link
               href="/admin/dashboard"
               className="flex items-center gap-3 group"
@@ -137,7 +137,7 @@ export const VercelSidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* QUICK SEARCH & NEW ACTION */}
-          <div className="p-3.5 border-b border-slate-800/60 bg-[#090d16]/80 space-y-2">
+          <div className="border-b border-slate-800/60 bg-[rgba(9,13,22,0.9)] p-3.5 space-y-2">
             <button
               type="button"
               onClick={() => {
@@ -244,7 +244,7 @@ export const VercelSidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* USER PROFILE & LOGOUT FOOTER */}
-        <div className="p-3 border-t border-slate-800/80 bg-[#080b13] space-y-2">
+        <div className="border-t border-slate-800/80 bg-[rgba(8,11,19,0.95)] p-3 space-y-2">
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-slate-800/80">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500/20 to-amber-600/10 border border-amber-500/30 text-amber-400 text-xs font-black shadow-inner">

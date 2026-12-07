@@ -1,30 +1,48 @@
 import type { Metadata } from "next";
-import { SeoCollection } from "@/components/seo/SeoCollection";
-import { seoLocales, type SeoLocale } from "@/lib/site-content";
 import { getPageContent } from "@/lib/cms/read";
+import { getMessages, type Locale } from "@/lib/i18n";
 
-export const revalidate = 300;
+export const revalidate = 300; // 5 dakika
 
-export function generateStaticParams() { return seoLocales.map(lang => ({ lang })); }
-export const metadata: Metadata = { title: "About Eurasian VIP Transfer", description: "Learn about Eurasian VIP Transfer, a nationwide Turkey airport and intercity chauffeur service." };
+export async function generateMetadata({ params: { lang } }: { params: { lang: Locale } }): Promise<Metadata> {
+  const cmsContent = await getPageContent("hakkimizda", lang);
+  const copy = await getMessages(lang);
 
-export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  const locale = seoLocales.includes(lang as SeoLocale) ? lang as SeoLocale : "en";
-  const fallback = locale === "tr" ? { breadcrumb: "Hakkımızda", title: "Türkiye genelinde profesyonel transfer operasyonları", description: "Eurasian VIP Transfer, yolcuları, hastaneleri, otelleri ve şirketleri güvenilir bir ulusal şoför ağıyla birleştirir.", heading: "Sakin varışlara odaklanıyoruz", body: "Operasyonumuz, profesyonel sürücüler, takip edilen uçuşlar, net fiyatlandırma ve her yolculuk için hızlı destek ekibiyle çalışır." } : locale === "de" ? { breadcrumb: "Über uns", title: "Professionelle Transfer-Operationen in der ganzen Türkei", description: "Eurasian VIP Transfer verbindet Reisende, Kliniken, Hotels und Unternehmen mit einem zuverlässigen landesweiten Chauffeurnetzwerk.", heading: "Auf ruhige Ankünfte ausgerichtet", body: "Unsere Operation kombiniert professionelle Fahrer, überwachte Flüge, transparente Preise und ein responsives Support-Team für jede Reise." } : locale === "ru" ? { breadcrumb: "О компании", title: "Профессиональные трансферные операции по всей Турции", description: "Eurasian VIP Transfer соединяет путешественников, клиники, отели и компании с надежной национальной сетью водителей.", heading: "Сфокусированы на спокойном прибытии", body: "Наша операционная модель объединяет профессиональных водителей, отслеживаемые рейсы, прозрачные цены и оперативную поддержку на каждом маршруте." } : { breadcrumb: "About us", title: "Professional transfer operations across Turkey", description: "Eurasian VIP Transfer connects travellers, clinics, hotels and companies with a reliable nationwide chauffeur network.", heading: "Built around calm arrivals", body: "Our operation combines professional drivers, monitored flights, clear pricing and a responsive support team for every journey." };
+  const title = cmsContent?.title || "Hakkımızda";
+  const description = "Eurosian VIP Transfer olarak misyonumuz, vizyonumuz ve hizmet anlayışımız hakkında daha fazla bilgi edinin.";
 
-  // /admin/content içinde key="hakkimizda" ve ilgili dille bir kayıt oluşturup
-  // yayına alırsanız (published), aşağıdaki sabit metnin yerine o kullanılır.
-  const cms = await getPageContent("hakkimizda", locale);
-  const heading = cms?.title || fallback.heading;
-  const body = cms?.body || fallback.body;
+  return {
+    title: `${title} | ${copy.navTeam}`,
+    description,
+    openGraph: {
+      title: `${title} | ${copy.navTeam}`,
+      description,
+    },
+  };
+}
+
+export default async function HakkimizdaPage({ params: { lang } }: { params: { lang: Locale } }) {
+  const cmsContent = await getPageContent("hakkimizda", lang);
+
+  const fallbackContent = {
+    title: "Hakkımızda",
+    body: `
+      <p>Eurosian VIP Transfer, Antalya merkezli olarak Akdeniz bölgesinde ve Türkiye genelinde premium transfer hizmetleri sunan lider bir markadır.</p>
+      <p>Misyonumuz, her misafirimize güvenli, konforlu ve dakik bir yolculuk deneyimi yaşatmaktır. Profesyonel ekibimiz, modern filomuz ve 7/24 operasyon desteğimizle, havalimanı transferlerinden şehirlerarası yolculuklara kadar her ihtiyacınızda yanınızdayız.</p>
+      <p>Kurumsal hizmet kalitesini bireysel yolculuklarınıza taşıyarak, seyahatlerinizin her anını özel kılıyoruz.</p>
+    `,
+  };
+
+  const content = cmsContent || fallbackContent;
 
   return (
-    <SeoCollection locale={locale} breadcrumb={fallback.breadcrumb} title={fallback.title} description={fallback.description}>
+    <main className="ev-page ev-page--wide">
       <div className="ev-card">
-        <h2>{heading}</h2>
-        <p className="ev-muted">{body}</p>
+        <h1>{content.title}</h1>
+        {content.body && (
+          <div className="prose" dangerouslySetInnerHTML={{ __html: content.body }} />
+        )}
       </div>
-    </SeoCollection>
+    </main>
   );
 }

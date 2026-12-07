@@ -75,22 +75,61 @@ function RezervasyonlarContent() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const handleSaveEdit = (e: React.FormEvent) => {
+  const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingBooking) return;
 
-    setBookings((prev) =>
-      prev.map((b) => (b.id === editingBooking.id ? editingBooking : b))
-    );
-    showNotification(`${editingBooking.pnrCode} numaralı rezervasyon başarıyla güncellendi!`);
-    setEditingBooking(null);
+    try {
+      const res = await fetch("/api/admin/bookings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: editingBooking.id,
+          customerName: editingBooking.customerName,
+          customerPhone: editingBooking.customerPhone,
+          pickupLocation: editingBooking.pickupLocation,
+          dropoffLocation: editingBooking.dropoffLocation,
+          vehicleType: editingBooking.vehicleType,
+          amount: editingBooking.amount,
+          status: editingBooking.status,
+          paymentStatus: editingBooking.paymentStatus,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Rezervasyon kaydedilemedi.");
+      }
+
+      setBookings((prev) =>
+        prev.map((b) => (b.id === editingBooking.id ? editingBooking : b))
+      );
+      showNotification(`${editingBooking.pnrCode} numaralı rezervasyon başarıyla güncellendi!`);
+      setEditingBooking(null);
+    } catch (error) {
+      console.error(error);
+      showNotification("Rezervasyon güncellenirken bir hata oluştu.");
+    }
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (!deletingBooking) return;
-    setBookings((prev) => prev.filter((b) => b.id !== deletingBooking.id));
-    showNotification(`${deletingBooking.pnrCode} numaralı rezervasyon silindi.`);
-    setDeletingBooking(null);
+
+    try {
+      const res = await fetch(`/api/admin/bookings?id=${encodeURIComponent(deletingBooking.id)}`, {
+        method: "DELETE",
+      });
+
+      if (!res.ok) {
+        throw new Error("Rezervasyon silinemedi.");
+      }
+
+      setBookings((prev) => prev.filter((b) => b.id !== deletingBooking.id));
+      showNotification(`${deletingBooking.pnrCode} numaralı rezervasyon silindi.`);
+      setDeletingBooking(null);
+    } catch (error) {
+      console.error(error);
+      showNotification("Rezervasyon silinirken bir hata oluştu.");
+    }
   };
 
   const handleAddSubmit = async (e: React.FormEvent) => {

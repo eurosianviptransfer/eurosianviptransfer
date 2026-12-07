@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -11,10 +11,10 @@ import {
   LogOut,
   ShieldCheck,
   ChevronRight,
-  Sparkles,
-  Bell,
-  RefreshCw,
+  MoonStar,
+  Sun,
 } from "lucide-react";
+import { initTheme, setTheme, type Theme } from "@/lib/theme";
 
 interface TopBarProps {
   onOpenCommandK: () => void;
@@ -39,13 +39,24 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
   onToggleMobileMenu,
 }) => {
   const pathname = usePathname();
+  const [theme, setThemeState] = useState<Theme>("dark");
+
+  useEffect(() => {
+    setThemeState(initTheme());
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    setThemeState(nextTheme);
+  };
 
   const title =
     Object.entries(pageTitles).find(([route]) => pathname?.startsWith(route))?.[1] ||
     "Yönetim Paneli";
 
   return (
-    <header className="sticky top-0 z-30 w-full h-16 border-b border-slate-800/80 bg-[#080b13]/95 backdrop-blur-md px-4 lg:px-8 flex items-center justify-between shadow-md">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[color:var(--line)] bg-[color:var(--panel)]/95 px-4 shadow-[0_10px_40px_rgba(0,0,0,0.16)] backdrop-blur-md lg:px-8">
       {/* LEFT: Mobile Menu Button & Breadcrumb Navigation */}
       <div className="flex items-center gap-3">
         <button
@@ -60,12 +71,12 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
         <div className="flex items-center gap-2">
           <Link
             href="/admin/dashboard"
-            className="text-xs font-bold text-slate-400 hover:text-amber-400 transition-colors hidden sm:inline-flex items-center gap-1.5"
+            className="hidden items-center gap-1.5 text-xs font-bold text-[color:var(--text-muted)] transition-colors hover:text-amber-400 sm:inline-flex"
           >
             <ShieldCheck className="h-4 w-4 text-amber-400" /> Admin
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-slate-600 hidden sm:inline" />
-          <h1 className="text-sm sm:text-base font-black text-white tracking-tight font-sans flex items-center gap-2">
+          <h1 className="flex items-center gap-2 text-sm font-black tracking-tight text-[color:var(--text)] sm:text-base">
             {title}
           </h1>
         </div>
@@ -75,8 +86,17 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
       <div className="flex items-center gap-2.5">
         <button
           type="button"
+          onClick={toggleTheme}
+          className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface-soft)] px-3 py-1.5 text-xs font-bold text-[color:var(--text-muted)] transition-all hover:border-amber-500/40 hover:text-amber-400"
+        >
+          {theme === "dark" ? <MoonStar className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <span>{theme === "dark" ? "Gece" : "Gündüz"}</span>
+        </button>
+
+        <button
+          type="button"
           onClick={onOpenCommandK}
-          className="hidden sm:flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0c101d] px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:border-amber-500/40 hover:bg-slate-900 transition-all font-mono shadow-sm"
+          className="hidden items-center gap-2 rounded-xl border border-[color:var(--line)] bg-[color:var(--surface-soft)] px-3.5 py-1.5 text-xs font-bold text-[color:var(--text-muted)] font-mono shadow-sm transition-all hover:border-amber-500/40 hover:bg-[color:var(--surface)] hover:text-[color:var(--text)] sm:flex"
         >
           <Search className="h-3.5 w-3.5 text-amber-400" />
           <span>Arama</span>
@@ -94,7 +114,7 @@ export const VercelTopBar: React.FC<TopBarProps> = ({
           <span className="hidden md:inline">Yeni İçerik</span>
         </button>
 
-        <div className="h-4 w-px bg-slate-800 hidden sm:block" />
+        <div className="hidden h-4 w-px bg-[color:var(--line)] sm:block" />
 
         <button
           type="button"

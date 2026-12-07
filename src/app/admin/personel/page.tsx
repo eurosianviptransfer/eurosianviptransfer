@@ -259,10 +259,6 @@ export default function PersonelPage() {
 
   // Action: Approve Application
   async function handleApproveApplication(app: Application) {
-    if (!confirm(`${app.fullName} isimli adayın başvurusunu onaylayıp sistem kullanıcısı oluşturmak istiyor musunuz?`)) {
-      return;
-    }
-
     setActionLoading(true);
     const endpoint =
       app.appType === "DRIVER"
