@@ -9,7 +9,7 @@ import { airports, type AirportCode } from "@/lib/airports";
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
-export default function HomePageClient({ logoUrl }: { logoUrl: string }) {
+export default function HomePageClient({ logoUrl, cmsAbout }: { logoUrl: string; cmsAbout?: { title: string | null; body: string | null } | null }) {
   const { t, locale } = useLocale();
   const navDriverLabel = getNavLabel(locale, "driver");
   const navApplyLabel = getNavLabel(locale, "applicationTrack");
@@ -48,8 +48,8 @@ export default function HomePageClient({ logoUrl }: { logoUrl: string }) {
     <section className="ev-trust ev-container">
       <div className="ev-trust-intro">
         <div className="ev-eyebrow">EUROSIAN STANDARD</div>
-        <h2>{t.trustTitle}</h2>
-        <p>{t.trustLead}</p>
+        <h2>{cmsAbout?.title || t.trustTitle}</h2>
+        <p>{cmsAbout?.body || t.trustLead}</p>
       </div>
       <div className="ev-feature-grid">{t.features.map(([number, title, body]) => <article className="ev-feature" key={number}><span className="ev-feature-number">{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
     </section>

@@ -117,9 +117,15 @@ export default function UsersPage() {
                   </td>
                   <td className="px-5 py-4 text-xs text-slate-400">{u.createdAt}</td>
                   <td className="px-5 py-4">
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Aktif
-                    </span>
+                    {u.status === "ACTIVE" ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Aktif
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/20 bg-rose-500/10 px-2.5 py-1 text-xs font-bold text-rose-400">
+                        <KeyRound className="h-3.5 w-3.5" /> Pasif
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

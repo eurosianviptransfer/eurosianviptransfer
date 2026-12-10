@@ -27,8 +27,17 @@ export async function getSiteLogoUrl(): Promise<string> {
  */
 export async function getPageContent(key: string, locale: string) {
   try {
-    const entry = await prisma.contentEntry.findUnique({ where: { key_locale: { key, locale } } });
-    if (!entry || !entry.published) return null;
+    const normalizedLocale = locale.toLowerCase();
+    const variants = [key, `${key}-${normalizedLocale}`, `${key}_${normalizedLocale}`];
+    const entry = await prisma.contentEntry.findFirst({
+      where: {
+        published: true,
+        locale: normalizedLocale,
+        key: { in: variants },
+      },
+      orderBy: { updatedAt: "desc" },
+    });
+    if (!entry) return null;
     return { title: entry.title, body: entry.body };
   } catch (err) {
     console.error(`getPageContent(${key}, ${locale}) failed:`, err);
