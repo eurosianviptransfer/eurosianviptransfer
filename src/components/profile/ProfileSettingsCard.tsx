@@ -151,7 +151,7 @@ export function ProfileSettingsCard() {
       <form onSubmit={saveProfile} className="ev-stack" style={{ marginTop: 18 }}>
         <div className="ev-card-row" style={{ gap: 20, alignItems: "center" }}>
           <div style={{ width: 88, height: 88, borderRadius: "50%", overflow: "hidden", background: "var(--panel-soft)", display: "grid", placeItems: "center", border: "1px solid var(--line)" }}>
-            {profile.profileImageUrl ? <Image src={profile.profileImageUrl} alt="Profil fotoğrafı" width={80} height={80} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: 28 }}>{profile.name?.[0] ?? "U"}</span>}
+{profile.profileImageUrl ? <Image src={profile.profileImageUrl} alt="Profil fotoğrafı" width={80} height={80} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: 28 }}>{profile.name?.[0] ?? "U"}</span>}
           </div>
           <label className="ev-btn ev-btn--ghost" style={{ cursor: "pointer" }}>
             {copy.profile.upload}

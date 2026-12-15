@@ -60,7 +60,7 @@ export function LogoPicker({ currentUrl, settingKey }: { currentUrl: string | nu
     <div className="ev-logo-card">
       <div className="ev-logo-preview">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        import Image from "next/image";
+import Image from "next/image";
 ...
 <Image src={logoDisplayUrl} alt="Site logosu" width={120} height={40} />
       </div>
