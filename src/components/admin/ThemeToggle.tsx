@@ -27,15 +27,19 @@ export function ThemeToggle() {
           type="button"
           className={`ev-btn ev-theme-switcher__button ${theme === "dark" ? "ev-btn--active" : "ev-btn--ghost"}`}
           onClick={() => changeTheme("dark")}
+          aria-pressed={theme === "dark"}
+          style={{ fontWeight: theme === "dark" ? 700 : 400, boxShadow: theme === "dark" ? "0 0 0 3px #222 inset" : undefined }}
         >
-          Dark
+          🌙 Koyu
         </button>
         <button
           type="button"
           className={`ev-btn ev-theme-switcher__button ${theme === "light" ? "ev-btn--active" : "ev-btn--ghost"}`}
           onClick={() => changeTheme("light")}
+          aria-pressed={theme === "light"}
+          style={{ fontWeight: theme === "light" ? 700 : 400, boxShadow: theme === "light" ? "0 0 0 3px #ffe inset" : undefined }}
         >
-          Light
+          ☀️ Açık
         </button>
       </div>
     </div>

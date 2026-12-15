@@ -199,7 +199,8 @@ export default function RezervasyonPage() {
       <h1 className="ev-h1" style={{ marginBottom: 16 }}>{copy.title}</h1>
       {formError && <div role="alert" className="ev-card" style={{ marginBottom: 16, borderColor: "var(--rose)", color: "var(--rose)" }}>{formError}</div>}
 
-      <div className="ev-card" style={{ padding: 18, marginBottom: 16, display: "grid", gap: 14 }}>
+      <div className="ev-card ev-fieldset" style={{ padding: 18, marginBottom: 16 }}>
+        <legend>{copy.tripDetails}</legend>
         <div className="ev-field-grid">
           <label className="ev-field">
             <span className="ev-label">{copy.airport}</span>
@@ -277,8 +278,9 @@ export default function RezervasyonPage() {
         )}
       </div>
 
-      <div className="ev-card" style={{ padding: 18, display: "grid", gap: 12 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+      <div className="ev-card ev-fieldset" style={{ padding: 18, gap: 12 }}>
+        <legend>{copy.guestDetails}</legend>
+        <div className="ev-grid-2-cols">
           <label className="ev-field"><span className="ev-label">{copy.name}</span><input id="guest-name" className="ev-input" value={name} onChange={(e) => setName(e.target.value)} required /></label>
           <label className="ev-field"><span className="ev-label">{copy.phone}</span><input id="guest-phone" className="ev-input" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required /></label>
           <label className="ev-field"><span className="ev-label">{copy.email}</span><input id="guest-email" className="ev-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
@@ -290,9 +292,9 @@ export default function RezervasyonPage() {
             value={passengers}
             onChange={(e) => setPassengers(Number.isFinite(e.currentTarget.valueAsNumber) ? e.currentTarget.valueAsNumber : 1)}
           /></label>
-          <label className="ev-field"><span className="ev-label">Tarih ve saat</span><input id="scheduled-at" className="ev-input" type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)} required /></label>
+          <label className="ev-field"><span className="ev-label">{copy.dateTime}</span><input id="scheduled-at" className="ev-input" type="datetime-local" value={scheduledAt} onChange={(e) => setScheduledAt(e.target.value)} required /></label>
           <label className="ev-field"><span className="ev-label">{copy.flight}</span><input id="flight-number" className="ev-input" value={flightNumber} onChange={(e) => setFlightNumber(e.target.value)} /></label>
-          <label className="ev-field"><span className="ev-label">Araç tipi</span><select
+          <label className="ev-field"><span className="ev-label">{copy.vehicleType}</span><select
             id="vehicle-size"
             className="ev-select"
             value={vehicleSize}
@@ -319,28 +321,34 @@ export default function RezervasyonPage() {
           <span style={{ fontSize: 14, color: "var(--text-muted)" }}>{copy.returnTrip}</span>
         </label>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <button
-            type="button"
-            aria-pressed={paymentMethod === "PAY_IN_VEHICLE"}
-            className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_IN_VEHICLE" ? "ev-btn--ghost-active" : ""}`}
-            onClick={() => setPaymentMethod("PAY_IN_VEHICLE")}
-          >
-            {copy.payVehicle}
-          </button>
-          <button
-            type="button"
-            aria-pressed={paymentMethod === "PAY_NOW_CARD"}
-            className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_NOW_CARD" ? "ev-btn--ghost-active" : ""}`}
-            onClick={() => setPaymentMethod("PAY_NOW_CARD")}
-          >
-            {copy.payCard}
-          </button>
+        <div className="ev-card ev-fieldset" style={{ padding: 18, gap: 12 }}>
+          <legend>{copy.paymentMethodLabel}</legend>
+          <div className="ev-flex-row-stack">
+            <button
+              type="button"
+              aria-pressed={paymentMethod === "PAY_IN_VEHICLE"}
+              className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_IN_VEHICLE" ? "ev-btn--ghost-active" : ""}`}
+              onClick={() => setPaymentMethod("PAY_IN_VEHICLE")}
+            >
+              {copy.payVehicle}
+            </button>
+            <button
+              type="button"
+              aria-pressed={paymentMethod === "PAY_NOW_CARD"}
+              className={`ev-btn ev-btn--ghost ${paymentMethod === "PAY_NOW_CARD" ? "ev-btn--ghost-active" : ""}`}
+              onClick={() => setPaymentMethod("PAY_NOW_CARD")}
+            >
+              {copy.payCard}
+            </button>
+          </div>
         </div>
 
-        <div className="ev-card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: 14, marginTop: 4 }}>
+        <div className="ev-card ev-summary-stack" style={{ padding: 14, marginTop: 4 }}>
           <div>
-            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{copy.total}</div>
+            <div style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 600 }}>{copy.summaryTitle}</div>
+            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{copy.paymentMethodLabel}</div>
+            <div className="ev-price">{paymentMethod === "PAY_IN_VEHICLE" ? copy.payVehicle : copy.payCard}</div>
+            <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 6 }}>{copy.total}</div>
             <div className="ev-price">{loadingQuote ? "…" : displayedQuote ? `€${displayedQuote.total}` : "—"}</div>
             {displayedQuote?.km !== undefined && (
               <div style={{ fontSize: 11, color: "var(--text-muted)" }}>

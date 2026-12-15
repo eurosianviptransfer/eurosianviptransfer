@@ -60,7 +60,9 @@ export function LogoPicker({ currentUrl, settingKey }: { currentUrl: string | nu
     <div className="ev-logo-card">
       <div className="ev-logo-preview">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoDisplayUrl} alt="Site logosu" />
+        import Image from "next/image";
+...
+<Image src={logoDisplayUrl} alt="Site logosu" width={120} height={40} />
       </div>
       <div className="ev-logo-info">
         <h3>Site Logosu</h3>
@@ -97,7 +99,7 @@ export function LogoPicker({ currentUrl, settingKey }: { currentUrl: string | nu
                 >
                   <div className="ev-media-thumb">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.url} alt={m.filename} />
+                    <Image src={m.url} alt={m.filename} width={80} height={80} />
                   </div>
                 </button>
               ))}

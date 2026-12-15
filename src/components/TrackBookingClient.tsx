@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/LanguageProvider";
 
-export default function TrackBookingClient({ initialLocale, copy }: { initialLocale: string; copy: { trackTitle: string; trackSubtitle: string; trackCode: string; trackButton: string } }) {
+export default function TrackBookingClient({ initialLocale, copy }: { initialLocale: string; copy: { trackTitle: string; trackSubtitle: string; trackCode: string; trackCodeHint: string; trackCodeRequired: string; trackButton: string } }) {
   const router = useRouter();
   const { locale, setLocale } = useLocale();
   const [code, setCode] = useState("");
@@ -31,10 +31,14 @@ export default function TrackBookingClient({ initialLocale, copy }: { initialLoc
           <input
             id="tracking-code"
             className="ev-input"
+            aria-describedby="tracking-code-hint"
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase())}
             placeholder="EVT-1001"
           />
+          <span id="tracking-code-hint" className="ev-muted" style={{ fontSize: 12 }}>
+            {copy.trackCodeHint ?? "Örn. EVT-1001"}
+          </span>
           <button
             type="submit"
             className="ev-btn"
@@ -43,6 +47,11 @@ export default function TrackBookingClient({ initialLocale, copy }: { initialLoc
           >
             {copy.trackButton} →
           </button>
+          <div aria-live="polite" className="ev-muted" style={{ marginTop: 12, minHeight: 20 }}>
+            {code.trim() === "" && copy.trackCodeRequired ? (
+              <span style={{ color: "var(--rose)" }}>{copy.trackCodeRequired}</span>
+            ) : null}
+          </div>
         </form>
       </div>
     </main>

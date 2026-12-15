@@ -339,7 +339,9 @@ export function AdminLoginForm() {
       <div className="ev-auth-card">
         <div className="ev-logo-box">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoUrl} alt="Eurosian VIP Transfer" className="ev-logo-img" />
+          import Image from "next/image";
+...
+<Image src={logoUrl} alt="Eurosian VIP Transfer" className="ev-logo-img" width={120} height={40} priority />
         </div>
 
         <div className="ev-auth-badge">

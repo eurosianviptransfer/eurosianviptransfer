@@ -104,6 +104,65 @@ export type AdminCopy = {
       saveError: string;
     };
   };
+  fleet: {
+    title: string;
+    subtitle: string;
+    tabVehicles: string;
+    tabDrivers: string;
+    tabGreeters: string;
+    addVehicle: string;
+    addDriver: string;
+    addGreeter: string;
+    closeForm: string;
+    createRecord: string;
+    creating: string;
+    save: string;
+    cancel: string;
+    done: string;
+    copyInfo: string;
+    labelPlate: string;
+    labelModel: string;
+    labelVehicleType: string;
+    labelDriver: string;
+    labelFullName: string;
+    labelPhone: string;
+    labelVehiclePlate: string;
+    labelVehicleModel: string;
+    placeholderPlate: string;
+    placeholderModel: string;
+    placeholderName: string;
+    placeholderPhone: string;
+    active: string;
+    passive: string;
+    activeVehicle: string;
+    activePersonnel: string;
+    driverUnassigned: string;
+    unassigned: string;
+    updateFailed: string;
+    createFailed: string;
+    infoCopied: string;
+    loginPassword: string;
+    recordsCount: string;
+    resetInfo: string;
+    copyCredentials: string;
+    close: string;
+    searchLabel: string;
+    statusLabel: string;
+    statusAll: string;
+    statusActive: string;
+    statusInactive: string;
+    vehicleTypeAll: string;
+    noResults: string;
+    successInfo: string;
+    labelName: string;
+    labelPassword: string;
+    edit: string;
+    resetPassword: string;
+    vehicle: string;
+    phoneNotAdded: string;
+    sizeSmall: string;
+    sizeLarge: string;
+  };
 };
 
 export function getAdminCopy(locale: string): AdminCopy {
@@ -176,6 +235,65 @@ export const adminCopy: Record<string, AdminCopy> = {
       fields: { name: "Ad Soyad", email: "E-posta", phone: "Telefon", supplier: "Firma / tedarik adı", bio: "Kısa bio", theme: "Tema", language: "Dil", currentPassword: "Mevcut şifre", newPassword: "Yeni şifre" },
       messages: { success: "Profil başarıyla güncellendi.", imageSuccess: "Profil resmi güncellendi.", imageError: "Profil resmi yüklenemedi.", saveError: "Profil güncellenemedi." },
     },
+    fleet: {
+      title: "Filo ve ekip yönetimi",
+      subtitle: "Araçlarınızı, şoförlerinizi ve karşılamacılarınızı tek panelden yönetin.",
+      tabVehicles: "Araçlar",
+      tabDrivers: "Şoförler",
+      tabGreeters: "Karşılamacılar",
+      addVehicle: "+ Yeni araç ekle",
+      addDriver: "+ Yeni şoför ekle",
+      addGreeter: "+ Yeni karşılamacı ekle",
+      closeForm: "Formu kapat",
+      createRecord: "Yeni kayıt",
+      creating: "Kaydediliyor…",
+      save: "Kaydet",
+      cancel: "Vazgeç",
+      done: "Tamam",
+      copyInfo: "Bilgileri Kopyala",
+      labelPlate: "Plaka",
+      labelModel: "Model",
+      labelVehicleType: "Araç tipi",
+      labelDriver: "Şoför",
+      labelFullName: "Ad soyad",
+      labelPhone: "Telefon",
+      labelVehiclePlate: "Araç plakası",
+      labelVehicleModel: "Araç modeli",
+      placeholderPlate: "07 EVT 99",
+      placeholderModel: "Mercedes Vito",
+      placeholderName: "Ad Soyad",
+      placeholderPhone: "+90...",
+      active: "Aktif",
+      passive: "Pasif",
+      activeVehicle: "Aktif araç",
+      activePersonnel: "Aktif personel",
+      driverUnassigned: "Şoför atanmamış",
+      unassigned: "Atanmamış",
+      updateFailed: "Güncelleme yapılamadı.",
+      createFailed: "Kayıt oluşturulamadı.",
+      infoCopied: "Giriş bilgileri panoya kopyalandı!",
+      loginPassword: "Giriş Şifresi:",
+      recordsCount: "kayıt",
+      resetInfo: "Aşağıdaki yeni geçici şifreyi personel ile paylaşın. Güvenlik nedeniyle tekrar gösterilmeyecektir.",
+      copyCredentials: "Bilgileri Kopyala",
+      close: "Kapat",
+      searchLabel: "Ara",
+      statusLabel: "Durum",
+      statusAll: "Tüm durumlar",
+      statusActive: "Aktif",
+      statusInactive: "Pasif",
+      vehicleTypeAll: "Tüm tipler",
+      noResults: "Aramanızla eşleşen kayıt bulunamadı.",
+      successInfo: "Aşağıdaki geçici şifreyi personel ile paylaşın. Bu şifre güvenlik nedeniyle tekrar gösterilmeyecektir.",
+      labelName: "Ad Soyad:",
+      labelPassword: "Giriş Şifresi:",
+      edit: "Düzenle",
+      resetPassword: "Şifreyi Sıfırla",
+      vehicle: "Araç",
+      phoneNotAdded: "Telefon eklenmemiş",
+      sizeSmall: "Küçük",
+      sizeLarge: "Büyük",
+    },
   },
   en: {
     title: "Admin — Operations Dashboard",
@@ -242,6 +360,65 @@ export const adminCopy: Record<string, AdminCopy> = {
       fields: { name: "Full name", email: "Email", phone: "Phone", supplier: "Company / supplier name", bio: "Short bio", theme: "Theme", language: "Language", currentPassword: "Current password", newPassword: "New password" },
       messages: { success: "Profile updated successfully.", imageSuccess: "Profile photo updated.", imageError: "Could not upload the profile photo.", saveError: "Could not update the profile." },
     },
+    fleet: {
+      title: "Fleet & team management",
+      subtitle: "Manage your vehicles, drivers and greeters from a single panel.",
+      tabVehicles: "Vehicles",
+      tabDrivers: "Drivers",
+      tabGreeters: "Greeters",
+      addVehicle: "+ Add vehicle",
+      addDriver: "+ Add driver",
+      addGreeter: "+ Add greeter",
+      closeForm: "Close form",
+      createRecord: "New record",
+      creating: "Saving…",
+      save: "Save",
+      cancel: "Cancel",
+      done: "Done",
+      copyInfo: "Copy info",
+      labelPlate: "Plate",
+      labelModel: "Model",
+      labelVehicleType: "Vehicle type",
+      labelDriver: "Driver",
+      labelFullName: "Full name",
+      labelPhone: "Phone",
+      labelVehiclePlate: "Vehicle plate",
+      labelVehicleModel: "Vehicle model",
+      placeholderPlate: "07 EVT 99",
+      placeholderModel: "Mercedes Vito",
+      placeholderName: "Full name",
+      placeholderPhone: "+90...",
+      active: "Active",
+      passive: "Passive",
+      activeVehicle: "Active vehicle",
+      activePersonnel: "Active personnel",
+      driverUnassigned: "Driver unassigned",
+      unassigned: "Unassigned",
+      updateFailed: "Update failed.",
+      createFailed: "Create failed.",
+      infoCopied: "Login info copied to clipboard!",
+      loginPassword: "Login password:",
+      recordsCount: "records",
+      resetInfo: "Share the following temporary password with the staff. It will not be shown again for security reasons.",
+      copyCredentials: "Copy info",
+      close: "Close",
+      searchLabel: "Search",
+      statusLabel: "Status",
+      statusAll: "All statuses",
+      statusActive: "Active",
+      statusInactive: "Inactive",
+      vehicleTypeAll: "All types",
+      noResults: "No records matched your search.",
+      successInfo: "Share the following temporary password with the staff. This password will not be shown again for security reasons.",
+      labelName: "Full name:",
+      labelPassword: "Login password:",
+      edit: "Edit",
+      resetPassword: "Reset Password",
+      vehicle: "Vehicle",
+      phoneNotAdded: "Phone not added",
+      sizeSmall: "Small",
+      sizeLarge: "Large",
+    },
   },
   de: {
     title: "Admin — Betriebsübersicht",
@@ -307,6 +484,65 @@ export const adminCopy: Record<string, AdminCopy> = {
       upload: "Profilfoto hochladen",
       fields: { name: "Vollständiger Name", email: "E-Mail", phone: "Telefon", supplier: "Firma / Lieferantenname", bio: "Kurzbiografie", theme: "Thema", language: "Sprache", currentPassword: "Aktuelles Passwort", newPassword: "Neues Passwort" },
       messages: { success: "Profil erfolgreich aktualisiert.", imageSuccess: "Profilfoto aktualisiert.", imageError: "Profilfoto konnte nicht hochgeladen werden.", saveError: "Profil konnte nicht aktualisiert werden." },
+    },
+    fleet: {
+      title: "Fuhrwagen- und Teamverwaltung",
+      subtitle: "Verwalten Sie Ihre Fahrzeuge, Fahrer und Begrüßer in einem einzigen Bedienfeld.",
+      tabVehicles: "Fahrzeuge",
+      tabDrivers: "Fahrer",
+      tabGreeters: "Begrüßer",
+      addVehicle: "+ Fahrzeug hinzufügen",
+      addDriver: "+ Fahrer hinzufügen",
+      addGreeter: "+ Begrüßer hinzufügen",
+      closeForm: "Formular schließen",
+      createRecord: "Neuer Datensatz",
+      creating: "Wird gespeichert…",
+      save: "Speichern",
+      cancel: "Abbrechen",
+      done: "Fertig",
+      copyInfo: "Info kopieren",
+      labelPlate: "Kennzeichen",
+      labelModel: "Modell",
+      labelVehicleType: "Fahrzeugtyp",
+      labelDriver: "Fahrer",
+      labelFullName: "Vollständiger Name",
+      labelPhone: "Telefon",
+      labelVehiclePlate: "Fahrzeugkennzeichen",
+      labelVehicleModel: "Fahrzeugmodell",
+      placeholderPlate: "07 EVT 99",
+      placeholderModel: "Mercedes Vito",
+      placeholderName: "Vollständiger Name",
+      placeholderPhone: "+90...",
+      active: "Aktiv",
+      passive: "Passiv",
+      activeVehicle: "Aktives Fahrzeug",
+      activePersonnel: "Aktives Personal",
+      driverUnassigned: "Fahrer nicht zugewiesen",
+      unassigned: "Nicht zugewiesen",
+      updateFailed: "Aktualisierung fehlgeschlagen.",
+      createFailed: "Erstellung fehlgeschlagen.",
+      infoCopied: "Login-Informationen in die Zwischenablage kopiert!",
+      loginPassword: "Login-Passwort:",
+      recordsCount: "Datensätze",
+      resetInfo: "Teilen Sie das folgende temporäre Passwort mit dem Personal. Es wird aus Sicherheitsgründen nicht wieder angezeigt.",
+      copyCredentials: "Info kopieren",
+      close: "Schließen",
+      searchLabel: "Suchen",
+      statusLabel: "Status",
+      statusAll: "Alle Status",
+      statusActive: "Aktiv",
+      statusInactive: "Inaktiv",
+      vehicleTypeAll: "Alle Typen",
+      noResults: "Keine Datensätze entsprechen Ihrer Suche.",
+      successInfo: "Teilen Sie das folgende temporäre Passwort mit dem Personal. Dieses Passwort wird aus Sicherheitsgründen nicht wieder angezeigt.",
+      labelName: "Vollständiger Name:",
+      labelPassword: "Login-Passwort:",
+      edit: "Bearbeiten",
+      resetPassword: "Passwort zurücksetzen",
+      vehicle: "Fahrzeug",
+      phoneNotAdded: "Telefon nicht hinzugefügt",
+      sizeSmall: "Klein",
+      sizeLarge: "Groß",
     },
   },
 };

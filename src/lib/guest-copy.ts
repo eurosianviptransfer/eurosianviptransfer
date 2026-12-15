@@ -19,8 +19,12 @@ export interface BookingCopy {
   name: string;
   phone: string;
   email: string;
+  tripDetails: string;
+  guestDetails: string;
   passengers: string;
   flight: string;
+  dateTime: string;
+  vehicleType: string;
   vehicleSmall: string;
   vehicleLarge: string;
   returnTrip: string;
@@ -28,6 +32,8 @@ export interface BookingCopy {
   payCard: string;
   total: string;
   confirm: string;
+  paymentMethodLabel: string;
+  summaryTitle: string;
   required: string;
   destinationRequired: string;
   regionRequired: string;
@@ -46,10 +52,12 @@ export interface BookingCopy {
   trackTitle: string;
   trackSubtitle: string;
   trackCode: string;
+  trackCodeHint: string;
+  trackCodeRequired: string;
   trackButton: string;
 }
 
-const en: BookingCopy = { title: "Airport Transfer Booking", airport: "Pickup airport", destination: "Destination — Hotel / Address", hotelSearch: "Search hotel or address", region: "Area", regionLoading: "Loading areas…", regionChoose: "Choose an area", selectedAddress: "Selected hotel/address", addressPlaceholder: "Search result or manual entry", mapsNote: "Google Places is not configured. You can continue by selecting an area.", cardEyebrow: "See your quote", cardTitle: "Quote calculator", cardFoot: "A full total appears before you confirm, with no hidden fees.", date: "Transfer date", name: "Full name", phone: "WhatsApp phone", email: "Email (optional)", passengers: "Passengers", flight: "Flight No. (optional)", vehicleSmall: "Vito / Transporter (small)", vehicleLarge: "Sprinter (large)", returnTrip: "Add return transfer", payVehicle: "Pay in vehicle", payCard: "Pay now (card)", total: "Total price", confirm: "Confirm booking", required: "Name, phone and date are required.", destinationRequired: "Destination address is required.", regionRequired: "Please choose an area.", addressRequired: "Hotel or address details are required.", estimate: "Estimated price", instantQuote: "See instant price", time: "Time", luggage: "Luggage", currency: "Currency", searchButton: "Search", searchExample: "e.g. Lara Beach Hotel", searchError: "Search failed.", googleApiRequired: "Google address search requires an API key", loadingAddresses: "Address search loading…", selectedAddressPrefix: "Selected location:", trackTitle: "Track your booking", trackSubtitle: "Enter your booking code to see your transfer status.", trackCode: "Booking code", trackButton: "Open tracking" };
+const en: BookingCopy = { title: "Airport Transfer Booking", airport: "Pickup airport", destination: "Destination — Hotel / Address", hotelSearch: "Search hotel or address", region: "Area", regionLoading: "Loading areas…", regionChoose: "Choose an area", selectedAddress: "Selected hotel/address", addressPlaceholder: "Search result or manual entry", mapsNote: "Google Places is not configured. You can continue by selecting an area.", cardEyebrow: "See your quote", cardTitle: "Quote calculator", cardFoot: "A full total appears before you confirm, with no hidden fees.", date: "Transfer date", name: "Full name", phone: "WhatsApp phone", email: "Email (optional)", tripDetails: "Trip details", guestDetails: "Guest information", passengers: "Passengers", flight: "Flight No. (optional)", dateTime: "Date & time", vehicleType: "Vehicle type", vehicleSmall: "Vito / Transporter (small)", vehicleLarge: "Sprinter (large)", returnTrip: "Add return transfer", payVehicle: "Pay in vehicle", payCard: "Pay now (card)", total: "Total price", confirm: "Confirm booking", paymentMethodLabel: "Payment Method", summaryTitle: "Booking Summary", required: "Name, phone and date are required.", destinationRequired: "Destination address is required.", regionRequired: "Please choose an area.", addressRequired: "Hotel or address details are required.", estimate: "Estimated price", instantQuote: "See instant price", time: "Time", luggage: "Luggage", currency: "Currency", searchButton: "Search", searchExample: "e.g. Lara Beach Hotel", searchError: "Search failed.", googleApiRequired: "Google address search requires an API key", loadingAddresses: "Address search loading…", selectedAddressPrefix: "Selected location:", trackTitle: "Track your booking", trackSubtitle: "Enter your booking code to see your transfer status.", trackCode: "Booking code", trackCodeHint: "e.g. EVT-1001", trackCodeRequired: "Booking code is required.", trackButton: "Open tracking" };
 
 const tr: BookingCopy = {
   ...en,
@@ -70,8 +78,12 @@ const tr: BookingCopy = {
   name: "Ad Soyad",
   phone: "WhatsApp Telefon",
   email: "E-posta (opsiyonel)",
+  tripDetails: "Seyahat Detayları",
+  guestDetails: "Müşteri Bilgileri",
   passengers: "Yolcu Sayısı",
   flight: "Uçuş No (opsiyonel)",
+  dateTime: "Tarih ve saat",
+  vehicleType: "Araç tipi",
   vehicleSmall: "Vito / Transporter (küçük)",
   vehicleLarge: "Sprinter (büyük)",
   returnTrip: "Dönüş transferi ekle",
@@ -94,6 +106,8 @@ const tr: BookingCopy = {
   trackTitle: "Rezervasyonunuzu takip edin",
   trackSubtitle: "Transfer durumunu görmek için rezervasyon kodunuzu girin.",
   trackCode: "Rezervasyon kodu",
+  trackCodeHint: "Örn. EVT-1001",
+  trackCodeRequired: "Rezervasyon kodu gerekli.",
   trackButton: "Takibi görüntüle",
 };
 const de: BookingCopy = { ...en, title: "Flughafentransfer buchen", airport: "Abholflughafen", destination: "Ziel — Hotel / Adresse", hotelSearch: "Hotel oder Adresse suchen", region: "Region", regionLoading: "Regionen werden geladen…", regionChoose: "Region wählen", selectedAddress: "Ausgewähltes Hotel/Adresse", addressPlaceholder: "Suchergebnis oder manuelle Eingabe", mapsNote: "Google Places ist nicht konfiguriert. Sie können eine Region auswählen.", name: "Name", phone: "WhatsApp-Telefon", email: "E-Mail (optional)", passengers: "Passagiere", flight: "Flugnummer (optional)", vehicleSmall: "Vito / Transporter (klein)", vehicleLarge: "Sprinter (groß)", returnTrip: "Rücktransfer hinzufügen", payVehicle: "Im Fahrzeug zahlen", payCard: "Jetzt zahlen (Karte)", total: "Gesamtpreis", confirm: "Buchung bestätigen", required: "Name, Telefon und Datum sind erforderlich.", destinationRequired: "Zieladresse ist erforderlich.", regionRequired: "Bitte wählen Sie eine Region.", addressRequired: "Hotel- oder Adressdaten sind erforderlich.", estimate: "Geschätzter Preis", searchButton: "Suchen", searchExample: "z. B. Lara Beach Hotel", searchError: "Suche fehlgeschlagen." };

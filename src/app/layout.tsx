@@ -78,9 +78,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" crossOrigin="anonymous" />
       </head>
       <body>
+        <a href="#main-content" className="ev-skip-link">İçeriğe atla</a>
         <LanguageProvider initialLocale={serverLocale}><SessionProviderWrapper>
           <SiteHeader logoUrl={logoUrl} />
-          {children}
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
         </SessionProviderWrapper></LanguageProvider>
       </body>
     </html>

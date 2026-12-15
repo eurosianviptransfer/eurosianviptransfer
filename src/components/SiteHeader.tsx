@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LanguageProvider";
@@ -36,8 +37,14 @@ export default function SiteHeader({ logoUrl }: { logoUrl: string }) {
     <header className="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
       <div className="container">
         <Link href="/" className="navbar-brand d-flex align-items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={finalLogoUrl} alt="Eurosian VIP Transfer" style={{ height: 36, width: "auto", objectFit: "contain" }} />
+          <Image
+            src={finalLogoUrl}
+            alt="Eurosian VIP Transfer"
+            width={120}
+            height={36}
+            priority
+            style={{ height: 36, width: "auto", objectFit: "contain" }}
+          />
           <span className="ms-2">EUROSIAN <small>VIP TRANSFER</small></span>
         </Link>
 
