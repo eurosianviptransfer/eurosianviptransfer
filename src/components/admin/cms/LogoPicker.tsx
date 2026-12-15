@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { getCloudinaryImageUrl } from "@/lib/cloudinary";
+import Image from "next/image";
 
 type MediaItem = { id: string; url: string; filename: string; mime: string | null };
 

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { safeCallbackUrl } from "@/lib/auth/callback-url";
 import Link from "next/link";
 import { getCloudinaryImageUrl } from "@/lib/cloudinary";
+import Image from "next/image";
 
 export function AdminLoginForm() {
   const router = useRouter();

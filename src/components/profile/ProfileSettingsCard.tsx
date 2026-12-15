@@ -7,6 +7,7 @@ import { useLocale } from "@/components/LanguageProvider";
 import { getAdminCopy } from "@/lib/admin-copy";
 import { locales, type Locale } from "@/lib/i18n";
 import { setTheme, type Theme } from "@/lib/theme";
+import Image from "next/image";
 
 interface ProfileData {
   id: string;
